@@ -55,10 +55,10 @@ h2{font-size:clamp(28px,4.2vw,54px)}
 #s0 .logo{width:min(380px,66vw);margin:0 auto}
 #s0 .sub{font-family:var(--serif);font-size:clamp(16px,1.8vw,21px);margin:16px 0 4px}
 #s0 .meta{font-family:var(--lab);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:24px}
-#s0 .fam{width:min(720px,88vw);margin:26px auto 0;mix-blend-mode:multiply}
+#s0 .fam{width:min(720px,88vw);margin:26px auto 0}
 #s0 .hint{font-size:11px;color:var(--soft);margin-top:12px}
 .two{display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;align-items:center}
-.two .fam{width:100%;mix-blend-mode:multiply}
+.two .fam{width:100%}
 .brand .mark{background:var(--card);aspect-ratio:4/3;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:4px}
 .brand .mark div{display:grid;place-items:center}
 .brand .mark .lgbox{overflow:hidden;width:100%;height:100%}
@@ -93,7 +93,7 @@ h2{font-size:clamp(28px,4.2vw,54px)}
 .row4 figcaption{transition:color .4s,border-top-width .4s}
 .row4 figure{cursor:pointer}
 .row4 .img{height:clamp(170px,34vh,340px);display:flex;justify-content:center}
-.row4 .img img{height:100%;width:auto;mix-blend-mode:multiply}
+.row4 .img img{height:100%;width:auto}
 .row4 figcaption{border-top:3px solid;margin-top:10px;padding-top:8px;font-family:var(--serif);font-size:19px;font-weight:500}
 .row4 figcaption small{display:block;font-family:var(--lab);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);font-weight:400;margin-top:3px}
 /* explorador */
@@ -110,7 +110,7 @@ h2{font-size:clamp(28px,4.2vw,54px)}
 .sizes button.on{background:var(--ink);color:#fff}
 .stage{position:relative;display:flex;flex-direction:column;align-items:center}
 .spin{background:var(--bg);height:min(58vh,560px);aspect-ratio:400/935;cursor:grab;touch-action:pan-y;position:relative}
-#spinimg{width:100%;height:100%;background-size:600% 600%;background-repeat:no-repeat;mix-blend-mode:multiply;pointer-events:none}
+#spinimg{width:100%;height:100%;background-size:600% 600%;background-repeat:no-repeat;pointer-events:none}
 .spin:active{cursor:grabbing}
 .spinhint{font-family:var(--lab);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-top:10px;display:flex;align-items:center;gap:10px}
 .focus .spinhint{color:var(--coral)}
@@ -126,7 +126,7 @@ h2{font-size:clamp(28px,4.2vw,54px)}
 /* ficha */
 .ficha{display:grid;grid-template-columns:auto 1fr;gap:4vw;align-items:start}
 .ficha .imgs{display:flex;gap:16px;align-items:flex-end}
-.ficha .imgs img.b{height:min(52vh,470px);mix-blend-mode:multiply}
+.ficha .imgs img.b{height:min(52vh,470px)}
 .ficha .imgs img.e{height:min(34vh,300px);box-shadow:0 4px 14px rgba(0,0,0,.14);margin-bottom:calc(min(52vh,470px) * .035)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-family:var(--lab);font-weight:500;font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-align:left;border-bottom:1px solid var(--ink);padding:12px 0 6px}
@@ -135,15 +135,15 @@ td:first-child{font-family:var(--lab);font-size:10px;letter-spacing:.18em;text-t
 /* anaquel */
 .shelfwrap{display:grid;grid-template-columns:150px 1fr;gap:3vw;align-items:center}
 .tray{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px;cursor:grab;touch-action:none;text-align:center}
-.chip img{height:72px;margin:0 auto;mix-blend-mode:multiply}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px;cursor:grab;touch-action:none;text-align:center}
+.chip img{height:72px;margin:0 auto}
 .chip span{font-family:var(--lab);font-size:9px;letter-spacing:.08em;color:var(--soft)}
 .shelf{background:#EFE6DA;padding:14px 14px 0;border-radius:4px}
 .lvl{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;min-height:clamp(110px,22vh,200px)}
 .lvl+.board{height:10px;background:#CFC4B6;margin:0 -14px 14px}
 .slot{height:100%;min-height:inherit;border:1px dashed #cbbfae;border-radius:4px;display:flex;align-items:flex-end;justify-content:center;transition:.2s}
 .slot.hov{background:rgba(214,90,67,.12);border-color:var(--coral)}
-.slot img{max-height:clamp(100px,21vh,190px);mix-blend-mode:multiply}
+.slot img{max-height:clamp(100px,21vh,190px)}
 .slot.full{border-color:transparent}
 .drag{position:fixed;pointer-events:none;z-index:50;width:60px;opacity:.9}
 .shelfbtns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
@@ -159,6 +159,7 @@ td:first-child{font-family:var(--lab);font-size:10px;letter-spacing:.18em;text-t
 .sheet.on{display:flex}
 .paper{background:#fff;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:36px;border-top:10px solid var(--coral)}
 .paper img{height:34px;margin-bottom:18px}
+@media(max-width:600px){.paper{padding:24px;max-height:86vh}.paper .btn{height:42px;padding:0 18px;font-size:12px}}
 .paper h3{font-family:var(--serif);font-size:26px;margin-bottom:6px}
 .paper p{font-size:13px;color:var(--soft)}
 /* cierre */
@@ -341,6 +342,7 @@ body.dark .top img{filter:brightness(0) invert(.92)}
   <img class="logo" src="assets/img/logo_crema.svg" alt="VIMAMA">
   <h2>El ritual de volver a casa.</h2>
   <p class="data">Fabricado y distribuido por Altavia Distribución, S.A. de C.V. · R.F.C. ADI261110DZ3<br>Calle Fray Francisco Fejes 116, Col. Quintas del Marqués, C.P. 76047, Querétaro, Qro., México</p>
+  <p class="data" style="margin-top:14px;font-size:15px"><a href="mailto:contacto@vimama.mx" style="color:var(--bg);text-decoration:none;border-bottom:1px solid #6b635b">contacto@vimama.mx</a> · <a href="https://vimama.mx" style="color:var(--bg);text-decoration:none;border-bottom:1px solid #6b635b">vimama.mx</a></p>
   <div style="margin-top:26px"><button class="btn" id="again">Ver de nuevo</button></div>
 </section>
 
@@ -404,7 +406,7 @@ $('start').onclick=()=>go(1); $('next').onclick=()=>go(cur+1); $('prev').onclick
 document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') go(cur+1); if(e.key==='ArrowLeft') go(cur-1); });
 $('mute').onclick=()=>{ muted=!muted; if(muted) audio.pause(); $('wv').style.display=muted?'none':''; };
 // fila de la linea
-$('row4').innerHTML=AR.map((a,i)=>`<figure data-i="${i}" style="--c:${a.d}"><div class="img"><img src="assets/img/b_${a.k}_1L.jpg" alt="${a.n}"></div><figcaption style="border-color:${a.c}">${a.n}<small>1 L · 500 ml</small></figcaption></figure>`).join('');
+$('row4').innerHTML=AR.map((a,i)=>`<figure data-i="${i}" style="--c:${a.d}"><div class="img"><img src="assets/img/k_${a.k}_1L.jpg" alt="${a.n}"></div><figcaption style="border-color:${a.c}">${a.n}<small>1 L · 500 ml</small></figcaption></figure>`).join('');
 // zoom de aromas sincronizado con la voz (momento La linea)
 const figs=()=>[...document.querySelectorAll('#row4 figure')];
 function hi(i){ $('row4').classList.toggle('cue',i>=0); figs().forEach((f,k)=>f.classList.toggle('hi',k===i)); }
@@ -448,7 +450,7 @@ $('cap').onclick=()=>{ open=!open; $('disc').style.transform=open?'rotate(-16deg
 // ficha
 function ficha(){
   const z=SZ[S];
-  $('fb').src=`assets/img/b_${A.k}_${S}.jpg`; $('fe').src=`assets/img/e_${A.k}_${S}.jpg`;
+  $('fb').src=`assets/img/k_${A.k}_${S}.jpg`; $('fe').src=`assets/img/e_${A.k}_${S}.jpg`;
   $('fk').style.color=A.d; $('ft').textContent=`${A.n} · ${z.l}`;
   const r=(k,v)=>`<tr><td>${k}</td><td>${v}</td></tr>`;
   $('ftab').innerHTML=`<tr><th colspan="2">Identificación</th></tr>${r('Descripción',`VIMAMA Jabón líquido para manos ${A.n} ${z.l}`)}${r('Clave',clave(A,S))}${r('Código de barras','EAN-13 en etiqueta')}${r('Contenido neto',z.ml)}
@@ -458,9 +460,9 @@ function ficha(){
 }
 // anaquel
 const ITEMS=[]; AR.forEach(a=>['500ml','1L'].forEach(s=>ITEMS.push({a,s})));
-$('tray').innerHTML=ITEMS.map((it,i)=>`<div class="chip" data-i="${i}"><img src="assets/img/b_${it.a.k}_${it.s}.jpg" alt=""><span>${it.a.n} · ${SZ[it.s].l}</span></div>`).join('');
+$('tray').innerHTML=ITEMS.map((it,i)=>`<div class="chip" data-i="${i}"><img src="assets/img/k_${it.a.k}_${it.s}.jpg" alt=""><span>${it.a.n} · ${SZ[it.s].l}</span></div>`).join('');
 ['lvl1','lvl2'].forEach(l=>{ $(l).innerHTML=[...Array(8)].map(()=>`<div class="slot"></div>`).join(''); });
-function put(slot,i){ const it=ITEMS[i]; slot.innerHTML=`<img src="assets/img/b_${it.a.k}_${it.s}.jpg" alt="">`; slot.classList.add('full'); slot.dataset.i=i; }
+function put(slot,i){ const it=ITEMS[i]; slot.innerHTML=`<img src="assets/img/s_${it.a.k}_${it.s}.jpg" alt="">`; slot.classList.add('full'); slot.dataset.i=i; }
 let drag=null,ghost=null;
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('pointerdown',e=>{ e.preventDefault(); drag=+c.dataset.i; ghost=document.createElement('img'); ghost.className='drag'; ghost.src=c.querySelector('img').src; document.body.appendChild(ghost); move(e); }));
 function move(e){ if(!ghost) return; ghost.style.left=(e.clientX-30)+'px'; ghost.style.top=(e.clientY-60)+'px'; document.querySelectorAll('.slot').forEach(s=>{ const r=s.getBoundingClientRect(); s.classList.toggle('hov',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom); }); }
@@ -481,10 +483,11 @@ $('gen').onclick=()=>{
   $('paper').innerHTML=`<img src="assets/img/logo_coral.svg" alt="VIMAMA"><h3>Solicitud de muestras</h3><p>${d}</p>
   <table style="margin-top:16px"><tr><th>Producto</th><th>Clave</th><th>Piezas</th></tr>${rows.join('')||'<tr><td colspan="3" style="text-transform:none;letter-spacing:0">Sin productos seleccionados</td></tr>'}</table>
   <table style="margin-top:16px"><tr><td>Empresa</td><td>${v('f_emp')}</td></tr><tr><td>Nombre</td><td>${v('f_nom')}</td></tr><tr><td>Cargo</td><td>${v('f_car')}</td></tr><tr><td>Teléfono</td><td>${v('f_tel')}</td></tr></table>
-  <p style="margin-top:18px">Altavia Distribución, S.A. de C.V. · R.F.C. ADI261110DZ3</p>
-  <div class="noprint" style="display:flex;gap:10px;margin-top:22px"><button class="btn" id="copy">Copiar solicitud</button><button class="btn ghost" onclick="document.getElementById('sheet').classList.remove('on')">Cerrar</button></div>`;
+  <p style="margin-top:18px">Envíela a contacto@vimama.mx<br>Altavia Distribución, S.A. de C.V. · R.F.C. ADI261110DZ3</p>
+  <div class="noprint" style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a class="btn" id="mail" style="text-decoration:none">Enviar por correo</a><button class="btn ghost" id="copy">Copiar solicitud</button><button class="btn ghost" onclick="document.getElementById('sheet').classList.remove('on')">Cerrar</button></div>`;
   $('sheet').classList.add('on');
   const txt='Solicitud de muestras VIMAMA · '+d+'\n'+[...document.querySelectorAll('#reqt tr')].slice(1).filter(tr=>tr.querySelector('input[type=checkbox]').checked).map(tr=>{const c=tr.querySelector('input[type=checkbox]');return '- '+c.dataset.n+' ('+c.dataset.c+'): '+tr.querySelector('input[type=number]').value+' pzas';}).join('\n')+'\nEmpresa: '+v('f_emp')+'\nNombre: '+v('f_nom')+'\nCargo: '+v('f_car')+'\nTeléfono: '+v('f_tel');
+  $('mail').href='mailto:contacto@vimama.mx?subject='+encodeURIComponent('Solicitud de muestras VIMAMA')+'&body='+encodeURIComponent(txt);
   $('copy').onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); $('copy').textContent='Copiada'; }catch(e){ $('copy').textContent='No se pudo copiar'; } };
 };
 go(0);
