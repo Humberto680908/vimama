@@ -138,8 +138,8 @@ h3{font-family:'Fraunces';font-weight:400;font-size:clamp(22px,2.2vw,28px);line-
 .why article{border-top:1.5px solid var(--ink);padding-top:18px}
 .why .num{font-family:'Fraunces';font-size:34px;font-weight:300;color:var(--coral);line-height:1}
 .why p{font-size:15px;line-height:1.6;color:#4d4741}
-.row-bottles{display:flex;justify-content:center;align-items:flex-end;margin-top:clamp(40px,6vw,72px)}
-.row-bottles img{height:clamp(180px,26vw,320px);width:auto;margin:0 -1.6vw}
+.row-bottles{display:grid;grid-template-columns:repeat(4,minmax(0,170px));justify-content:center;gap:clamp(6px,2vw,28px);margin-top:clamp(40px,6vw,72px)}
+.row-bottles img{width:100%;height:auto;display:block}
 .quote{text-align:center;font-family:'Fraunces';font-style:italic;font-size:clamp(18px,2vw,24px);margin-top:18px}
 
 /* 3 cards */
@@ -314,7 +314,7 @@ dialog::backdrop{background:rgba(30,30,28,.55)}
       <article class="rv"><span class="num">03</span><h3>Imagen premium, precio accesible</h3><p>Ilustración botánica y un color por aroma. En el anaquel se percibe como un producto de mayor valor.</p></article>
       <article class="rv"><span class="num">04</span><h3>Hecho en México, un solo contacto</h3><p>Fabricado y distribuido por Altavia Distribución, con una clave por presentación y un solo punto de contacto.</p></article>
     </div>
-    <div class="row-bottles rv" aria-hidden="true"><img src="assets/img/k_durazno_500ml.jpg" alt="" loading="lazy"><img src="assets/img/k_coco_500ml.jpg" alt="" loading="lazy"><img src="assets/img/k_manzana_500ml.jpg" alt="" loading="lazy"><img src="assets/img/k_blueberry_500ml.jpg" alt="" loading="lazy"></div>
+    <div class="row-bottles rv" aria-hidden="true"><img src="assets/img/r_durazno_500ml.jpg" alt="" loading="lazy" width="252" height="560"><img src="assets/img/r_coco_500ml.jpg" alt="" loading="lazy" width="252" height="560"><img src="assets/img/r_manzana_500ml.jpg" alt="" loading="lazy" width="252" height="560"><img src="assets/img/r_blueberry_500ml.jpg" alt="" loading="lazy" width="252" height="560"></div>
     <p class="quote rv">El aroma de volver a casa, en el tamaño que rinde a toda la familia.</p>
   </div>
 </section>
