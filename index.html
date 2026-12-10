@@ -2,495 +2,608 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VIMAMA · Jabón líquido para manos · Altavia Distribución</title>
-<meta name="claude:search" content="Experiencia interactiva con voz de la marca VIMAMA, jabón líquido para manos en cuatro aromas y dos tamaños. El comprador recorre la marca, gira cada botella 360 grados, ve la tapa disc top, la ficha técnica, arma un anaquel arrastrando productos y genera una solicitud de muestras. Presentación de producto tipo catálogo interactivo para mayoristas.">
-<meta name="description" content="Experiencia interactiva VIMAMA: jabón líquido para manos en 4 aromas, 1 L y 500 ml.">
-<meta name="robots" content="noindex">
-<link rel="icon" href="assets/img/logo_coral.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VIMAMA · Jabón líquido para manos</title>
+<meta name="description" content="VIMAMA, jabón líquido para manos en 4 aromas: durazno, coco, manzana verde y blueberry. Presentaciones de 1 L y 500 ml. Fabricado y distribuido por Altavia Distribución.">
+<link rel="preload" href="assets/img/bot_durazno.webp" as="image">
 <style>
 @font-face{font-family:'Fraunces';src:url(assets/fonts/Fraunces.ttf) format('truetype');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Outfit';src:url(assets/fonts/Outfit.ttf) format('truetype');font-weight:100 900;font-display:swap}
 @font-face{font-family:'DM Sans';src:url(assets/fonts/DMSans.ttf) format('truetype');font-weight:100 900;font-display:swap}
-:root{
-  --bg:#F6EFE6; --ink:#1E1E1C; --soft:#6B645D; --line:#D9CFC2; --card:#FBF7F1;
-  --coral:#D65A43; --verde:#2E7D5B; --ac:#B9462D;
-  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --lab:'Outfit',system-ui,sans-serif;
-}
+:root{--ink:#1E1E1C;--crema:#F6EFE6;--coral:#D65A43;--fg:#1E1E1C;--u:1px;--ease:cubic-bezier(.65,0,.35,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+html,body{height:100%}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#F2A27E;color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden;touch-action:pan-y}
+a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none}
-.top{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);z-index:20;pointer-events:none}
-.top img{height:26px}
-.top .tag{font-family:var(--lab);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
-.bar{position:fixed;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;gap:14px;padding:0 clamp(16px,4vw,48px) env(safe-area-inset-bottom);z-index:20;background:linear-gradient(to top,var(--bg) 62%,rgba(246,239,230,0))}
-.nav,.mute{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;transition:.25s;flex:none}
-.nav:hover,.mute:hover{border-color:var(--ink)}
-.nav:disabled{opacity:.25;cursor:default}
-.mute svg{width:18px;height:18px}
-.prog{flex:1;display:flex;gap:5px;align-items:center}
-.prog i{flex:1;height:2px;background:var(--line);border-radius:2px;transition:.4s}
-.prog i.on{background:var(--coral)}
-.stepname{font-family:var(--lab);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);min-width:130px;text-align:right}
-.voice{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);display:flex;gap:3px;align-items:flex-end;height:14px;opacity:0;transition:.3s;z-index:21}
-.voice.on{opacity:1}
-.voice span{width:3px;background:var(--coral);border-radius:2px;animation:wave 1s ease-in-out infinite}
-.voice span:nth-child(2){animation-delay:.15s}.voice span:nth-child(3){animation-delay:.3s}.voice span:nth-child(4){animation-delay:.45s}
-@keyframes wave{0%,100%{height:3px}50%{height:14px}}
-.scene{position:fixed;inset:64px 0 72px;background:var(--bg);padding:0 clamp(16px,5vw,72px);display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .6s,transform .6s,visibility 0s .6s;overflow-y:auto;overflow-x:hidden}
-.scene.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s,transform .6s}
-.kick{font-family:var(--lab);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--coral);margin-bottom:14px;font-weight:500}
-h1,h2{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.01em;font-variation-settings:'SOFT' 100}
-h1{font-size:clamp(36px,6vw,76px)}
-h2{font-size:clamp(28px,4.2vw,54px)}
-.lead{font-size:clamp(14px,1.4vw,17px);line-height:1.6;color:var(--soft);max-width:560px;margin-top:16px}
-.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 26px;border-radius:999px;background:var(--coral);color:#fff;font-family:var(--lab);font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
-.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
-.strip{position:fixed;top:0;left:0;right:0;height:10px;display:flex;z-index:30}
-.strip i{flex:1;background-size:cover;background-position:center}
-/* portada */
-#s0{align-items:center;text-align:center}
-#s0 .logo{width:min(380px,66vw);margin:0 auto}
-#s0 .sub{font-family:var(--serif);font-size:clamp(16px,1.8vw,21px);margin:16px 0 4px}
-#s0 .meta{font-family:var(--lab);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:24px}
-#s0 .fam{width:min(720px,88vw);margin:26px auto 0}
-#s0 .hint{font-size:11px;color:var(--soft);margin-top:12px}
-.two{display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;align-items:center}
-.two .fam{width:100%}
-.brand .mark{background:var(--card);aspect-ratio:4/3;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:4px}
-.brand .mark div{display:grid;place-items:center}
-.brand .mark .lgbox{overflow:hidden;width:100%;height:100%}
-.lg{width:74%;overflow:visible;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.lg g{transition:opacity .5s}
-.lg.z0{transform:translateX(64%) scale(1.7)}
-.lg.z1{transform:translateX(18%) scale(1.7)}
-.lg.z2{transform:translateX(-52%) scale(1.7)}
-.lg.z0 g:not([data-s="0"]),.lg.z1 g:not([data-s="1"]),.lg.z2 g:not([data-s="2"]){opacity:.18}
-.brand .mark .il{background-size:cover;background-position:center}
-.syl{display:flex;align-items:flex-start;gap:clamp(14px,2.2vw,30px);margin-top:4px}
-.syl div{text-align:center;padding:0 clamp(10px,1.6vw,22px)}
-.syl b{display:block;font-family:var(--serif);font-weight:600;font-variation-settings:'SOFT' 100;font-size:clamp(44px,6vw,84px);line-height:1;color:var(--line);transition:color .4s,transform .55s cubic-bezier(.2,.8,.2,1.15);transform-origin:50% 85%}
-.syl span{display:block;font-family:var(--lab);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:6px;opacity:.35;transition:opacity .4s}
-.syl i{font-style:normal;font-family:var(--serif);font-size:clamp(28px,3.4vw,44px);color:var(--soft);margin-top:clamp(10px,1.6vw,22px)}
-.syl div.on b{transform:scale(1.7)}
-.syl{padding-top:clamp(24px,4vw,48px)}
-.syl div.on b,.syl div.done b{color:var(--coral)}
-.syl div.on span,.syl div.done span{opacity:1}
-.syl.all div{transform:none}
-.pillars{display:grid;gap:20px;margin-top:26px}
-.pillars div{border-top:1px solid var(--ink);padding-top:10px}
-.pillars small{font-family:var(--lab);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--coral)}
-.pillars p{font-family:var(--serif);font-size:19px;margin-top:5px}
-.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;margin-top:26px}
-.row4 figure{text-align:center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.row4 .img{position:relative;background:var(--bg);padding-top:clamp(18px,4vh,40px);box-sizing:content-box}
-.row4 .img img{position:relative;transform-origin:50% 92%;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s}
-.row4.cue figure .img img{opacity:.45}
-.row4.cue figure.hi .img img{opacity:1;transform:scale(1.15)}
-.row4 figure.hi figcaption{color:var(--c);border-top-width:5px}
-.row4 figcaption{transition:color .4s,border-top-width .4s}
-.row4 figure{cursor:pointer}
-.row4 .img{height:clamp(170px,34vh,340px);display:flex;justify-content:center}
-.row4 .img img{height:100%;width:auto}
-.row4 figcaption{border-top:3px solid;margin-top:10px;padding-top:8px;font-family:var(--serif);font-size:19px;font-weight:500}
-.row4 figcaption small{display:block;font-family:var(--lab);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);font-weight:400;margin-top:3px}
-/* explorador */
-.exp{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1.1fr);gap:4vw;align-items:center}
-.picker small{display:block;font-family:var(--lab);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin:22px 0 10px}
-.dots{display:flex;gap:14px;flex-wrap:wrap}
-.dot{width:54px;height:54px;border-radius:50%;border:2px solid transparent;padding:4px;transition:.25s}
-.dot i{display:block;width:100%;height:100%;border-radius:50%;background-size:cover;background-position:center}
-.dot.on{border-color:var(--ink)}
-.aname{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:600;margin-top:18px;line-height:1;font-variation-settings:'SOFT' 100}
-.adesc{color:var(--soft);margin-top:8px;font-size:15px;line-height:1.55;max-width:420px}
-.sizes{display:inline-flex;border:1px solid var(--ink);border-radius:999px;padding:4px}
-.sizes button{height:38px;padding:0 22px;border-radius:999px;font-family:var(--lab);font-size:13px;letter-spacing:.1em;transition:.25s}
-.sizes button.on{background:var(--ink);color:#fff}
-.stage{position:relative;display:flex;flex-direction:column;align-items:center}
-.spin{background:var(--bg);height:min(58vh,560px);aspect-ratio:400/935;cursor:grab;touch-action:pan-y;position:relative}
-#spinimg{width:100%;height:100%;background-size:600% 600%;background-repeat:no-repeat;pointer-events:none}
-.spin:active{cursor:grabbing}
-.spinhint{font-family:var(--lab);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-top:10px;display:flex;align-items:center;gap:10px}
-.focus .spinhint{color:var(--coral)}
-.pulse{animation:pulse 1.6s ease-in-out 3}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-/* tapa */
-.tapa{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
-.tapa .pic{background:#fff;border-radius:4px;overflow:hidden}
-.tapa svg{width:100%;max-width:440px;cursor:pointer}
-.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 24px;margin-top:22px}
-.steps div{border-top:1px solid var(--ink);padding-top:8px;font-size:14px;color:var(--soft)}
-.steps b{display:block;font-family:var(--lab);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-bottom:3px}
-/* ficha */
-.ficha{display:grid;grid-template-columns:auto 1fr;gap:4vw;align-items:start}
-.ficha .imgs{display:flex;gap:16px;align-items:flex-end}
-.ficha .imgs img.b{height:min(52vh,470px)}
-.ficha .imgs img.e{height:min(34vh,300px);box-shadow:0 4px 14px rgba(0,0,0,.14);margin-bottom:calc(min(52vh,470px) * .035)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{font-family:var(--lab);font-weight:500;font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-align:left;border-bottom:1px solid var(--ink);padding:12px 0 6px}
-td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
-td:first-child{font-family:var(--lab);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);width:36%;padding-top:10px}
-/* anaquel */
-.shelfwrap{display:grid;grid-template-columns:150px 1fr;gap:3vw;align-items:center}
-.tray{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chip{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px;cursor:grab;touch-action:none;text-align:center}
-.chip img{height:72px;margin:0 auto}
-.chip span{font-family:var(--lab);font-size:9px;letter-spacing:.08em;color:var(--soft)}
-.shelf{background:#EFE6DA;padding:14px 14px 0;border-radius:4px}
-.lvl{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;min-height:clamp(110px,22vh,200px)}
-.lvl+.board{height:10px;background:#CFC4B6;margin:0 -14px 14px}
-.slot{height:100%;min-height:inherit;border:1px dashed #cbbfae;border-radius:4px;display:flex;align-items:flex-end;justify-content:center;transition:.2s}
-.slot.hov{background:rgba(214,90,67,.12);border-color:var(--coral)}
-.slot img{max-height:clamp(100px,21vh,190px)}
-.slot.full{border-color:transparent}
-.drag{position:fixed;pointer-events:none;z-index:50;width:60px;opacity:.9}
-.shelfbtns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-/* solicitud */
-.req{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:start}
-.req table td{vertical-align:middle}
-.req td:first-child{font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);width:auto}
-.req input[type=checkbox]{width:20px;height:20px;accent-color:var(--coral)}
-.req input[type=number]{width:70px;height:34px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font:inherit;background:#fff}
-.form{display:grid;gap:12px}
-.form input{height:44px;border:1px solid var(--line);border-radius:6px;padding:0 12px;font:inherit;background:#fff}
-.sheet{position:fixed;inset:0;background:rgba(30,30,28,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
-.sheet.on{display:flex}
-.paper{background:#fff;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:36px;border-top:10px solid var(--coral)}
-.paper img{height:34px;margin-bottom:18px}
-@media(max-width:600px){.paper{padding:24px;max-height:86vh}.paper .btn{height:42px;padding:0 18px;font-size:12px}}
-.paper h3{font-family:var(--serif);font-size:26px;margin-bottom:6px}
-.paper p{font-size:13px;color:var(--soft)}
-/* cierre */
-#s12{background:var(--ink);color:var(--bg);inset:0;padding-top:64px;padding-bottom:72px;align-items:center;text-align:center}
-#s12 .logo{width:min(320px,60vw);margin:0 auto}
-#s12 h2{color:var(--bg);margin-top:22px;font-weight:300}
-#s12 .data{font-size:13px;color:#b8ada0;margin-top:24px;line-height:1.7}
-body.dark .bar{background:linear-gradient(to top,var(--ink) 62%,rgba(30,30,28,0))}
-body.dark .nav,body.dark .mute{border-color:#4a4642;color:var(--bg)}
-body.dark .stepname{color:#b8ada0}
-body.dark .top img{filter:brightness(0) invert(.92)}
-@media (max-width:820px){
- .two,.exp,.tapa,.ficha,.req,.shelfwrap,.brand{grid-template-columns:1fr}
- .row4{grid-template-columns:repeat(2,1fr)}
- .scene{justify-content:flex-start;padding-top:10px;padding-bottom:20px}
- .stepname{display:none}
- .tray{grid-template-columns:repeat(4,1fr)}
- .lvl{grid-template-columns:repeat(4,1fr)}
+
+/* ---------- HERO ---------- */
+.hero{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none}
+.stack{position:absolute;inset:0}
+.back{z-index:1}.marquee{z-index:2}.front{z-index:3}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.slide.on{visibility:visible}
+.back .slide{background:var(--c)}
+.frame{position:absolute;width:calc(1440*var(--u));height:calc(900*var(--u));left:calc(50% - 720*var(--u));top:calc(50% - 450*var(--u) + var(--fy,0px))}
+.layer{position:absolute;inset:0;will-change:transform}
+.p{position:absolute}
+.p img{display:block;width:100%;height:auto}
+.bob{animation:bob var(--d,4s) ease-in-out var(--dl,0s) infinite alternate;transform:rotate(var(--r,0deg))}
+@keyframes bob{from{transform:translateY(calc(-8*var(--u))) rotate(calc(var(--r,0deg) - 3deg))}to{transform:translateY(calc(8*var(--u))) rotate(calc(var(--r,0deg) + 3deg))}}
+.corner .p img{width:116%;margin:-8% 0 0 -8%}
+.shadow i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(40,25,15,.28),transparent);filter:blur(calc(4*var(--u)))}
+.bottle img{position:absolute;display:block;filter:drop-shadow(0 calc(18*var(--u)) calc(24*var(--u)) rgba(40,25,15,.18))}
+
+/* marquee: between back and front */
+.marquee{position:absolute;left:0;right:0;top:30%;height:30vh;pointer-events:none;overflow:hidden}
+.track{display:flex;gap:12vw;height:100%;width:max-content;animation:run 14s linear infinite;will-change:transform}
+.track svg{height:100%;width:auto;fill:#FFFFFF;opacity:.52;flex:none}
+@keyframes run{to{transform:translateX(calc(-50% - 6vw))}}
+
+/* ---------- UI ---------- */
+.ui{position:fixed;inset:0;z-index:10;pointer-events:none;color:var(--fg);transition:color .6s var(--ease)}
+.ui a,.ui button{pointer-events:auto}
+.top{position:absolute;left:clamp(20px,3.5vw,52px);right:clamp(20px,3.5vw,52px);top:clamp(16px,3vh,30px);height:48px;display:flex;align-items:center}
+.brand{display:block;height:30px}
+.brand svg{height:100%;width:auto;fill:currentColor;display:block}
+.tabs{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:clamp(22px,3.6vw,56px);font-family:'Outfit';font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.tabs button{padding:8px 0;opacity:.7;transition:opacity .3s}
+.tabs button[aria-current=true]{opacity:1}
+.uline{position:absolute;left:0;bottom:0;height:2px;border-radius:2px;background:currentColor;transition:transform .6s var(--ease),width .6s var(--ease)}
+.cta-top{margin-left:auto;font-family:'Outfit';font-size:12px;letter-spacing:.16em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:11px 20px;transition:background .3s,color .3s}
+.cta-top:hover{background:var(--fg);color:var(--c-now,#F2A27E)}
+.bottom{position:absolute;left:clamp(20px,3.5vw,52px);right:clamp(20px,3.5vw,52px);bottom:calc(clamp(18px,4vh,40px) + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.info{min-width:0}
+.kick{font-family:'Outfit';font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+.name{font-family:'Fraunces';font-weight:400;font-size:clamp(38px,4.6vw,66px);line-height:1;margin:10px 0 10px;letter-spacing:-.01em;white-space:nowrap}
+.name span{display:inline-block;animation:nm .7s cubic-bezier(.22,.8,.3,1) both}
+@keyframes nm{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.meta{font-size:14px;opacity:.85}
+.actions{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 26px;border-radius:999px;font-family:'Outfit';font-size:12px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:transform .25s,box-shadow .25s}
+.btn.solid{background:var(--ink);color:var(--crema)}
+.btn.line{border:1px solid currentColor}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.14)}
+.arrows{display:flex;gap:6px}
+.arrows button{width:50px;height:50px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;opacity:.85}
+.arrows button:hover{opacity:1}
+.arrows svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* opening */
+.rise{opacity:0;translate:0 14px;transition:opacity 1s cubic-bezier(.22,.8,.3,1),translate 1s cubic-bezier(.22,.8,.3,1)}
+.ready .rise{opacity:1;translate:0 0}
+
+/* ---------- mobile ---------- */
+@media (max-width:820px),(orientation:portrait){
+  .tabs{position:relative;left:auto;transform:none;margin:0 auto;font-size:11px;letter-spacing:.14em;gap:clamp(12px,3.2vw,22px)}
+  .cta-top{margin-left:0}
+  .cta-top{padding:9px 14px;font-size:11px}
+  .brand{height:24px}
+  .bottom{flex-direction:column;align-items:stretch;gap:14px}
+  .info{text-align:center}
+  .name{font-size:clamp(34px,10vw,48px);margin:6px 0}
+  .actions{justify-content:center}
+  .btn{height:46px;padding:0 20px;font-size:11px}
+  .arrows{position:absolute;left:0;right:0;bottom:62px;justify-content:space-between;pointer-events:none}
+  .arrows button{pointer-events:auto;width:44px;height:44px}
+  .btn.line{display:none}
 }
-@media print{
- body *{visibility:hidden}
- .sheet,.sheet *{visibility:visible}
- .sheet{position:absolute;inset:0;background:#fff;display:block;padding:0}
- .paper{max-height:none;box-shadow:none}
- .paper .noprint{display:none}
+@media (max-width:560px){
+  .cta-top{display:none}
+  .tabs{margin:0 0 0 auto;gap:clamp(10px,3vw,16px);font-size:10.5px;letter-spacing:.1em}
+  .brand{height:22px}
 }
+@media (prefers-reduced-motion:reduce){
+  .bob,.track{animation:none}
+  .track{transform:none;justify-content:center;width:100%}.track svg:not(:first-child){display:none}
+  .rise{transition:none;opacity:1;translate:0 0}
+  .uline,.ui{transition:none}
+}
+/* ---------- PAGE ---------- */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;overflow-y:auto}
+.hero{position:relative;height:100vh;height:100svh;min-height:520px}
+.ui{position:absolute}
+.sec{background:var(--crema);padding:clamp(72px,11vw,140px) 0;scroll-margin-top:64px}
+.sec.alt{background:#EFE6DA}
+.sec.dark{background:var(--ink);color:var(--crema)}
+.wrap{width:min(1200px,100% - 2*clamp(20px,4vw,52px));margin:0 auto}
+.kicker{font-family:'Outfit';font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--coral)}
+.dark .kicker{color:#F2A27E}
+h2{font-family:'Fraunces';font-weight:400;font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.015em;margin:14px 0 16px}
+h3{font-family:'Fraunces';font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin:12px 0 10px}
+.lead{font-size:clamp(16px,1.4vw,19px);line-height:1.55;max-width:56ch;color:#4d4741}
+.dark .lead{color:#cfc5b8}
+.head{margin-bottom:clamp(36px,5vw,64px)}
+.head.split{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.btn.sm{height:42px;padding:0 20px;font-size:11px}
+.btn.cream{background:var(--crema);color:var(--ink);gap:12px}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.btn.line{border:1px solid currentColor}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,.8,.3,1),transform .9s cubic-bezier(.22,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;height:64px;display:flex;align-items:center;gap:24px;padding:0 clamp(20px,3.5vw,52px);background:rgba(246,239,230,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e2d8cb;transform:translateY(-100%);transition:transform .5s var(--ease)}
+.bar.show{transform:none}
+.bar-logo{height:24px;color:var(--coral)}
+.bar-logo svg{height:100%;width:auto;fill:currentColor;display:block}
+.bar-links{display:flex;gap:28px;margin-left:auto;font-family:'Outfit';font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.bar-links a{opacity:.75}.bar-links a:hover{opacity:1}
+
+/* 2 why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
+.why article{border-top:1.5px solid var(--ink);padding-top:18px}
+.why .num{font-family:'Fraunces';font-size:34px;font-weight:300;color:var(--coral);line-height:1}
+.why p{font-size:15px;line-height:1.6;color:#4d4741}
+.row-bottles{display:flex;justify-content:center;align-items:flex-end;margin-top:clamp(40px,6vw,72px)}
+.row-bottles img{height:clamp(180px,26vw,320px);width:auto;margin:0 -1.6vw}
+.quote{text-align:center;font-family:'Fraunces';font-style:italic;font-size:clamp(18px,2vw,24px);margin-top:18px}
+
+/* 3 cards */
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;padding:4px}
+.seg button{height:40px;padding:0 22px;border-radius:999px;font-family:'Outfit';font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.seg button.on{background:var(--ink);color:var(--crema)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,24px)}
+.card{background:var(--crema);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(60,40,20,.12)}
+.card .ill{height:92px;background-size:cover;background-position:center;position:relative}
+.card .ill::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--dp)}
+.card .bt{height:clamp(250px,24vw,330px);display:flex;justify-content:center;align-items:flex-end;padding-top:16px}
+.card .bt img{height:100%;width:auto;transition:opacity .35s}
+.card .tx{padding:18px 22px 24px}
+.card h3{color:var(--dp);margin:0 0 4px}
+.card .tag{font-family:'Outfit';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6b645d}
+.card p{font-size:14px;line-height:1.55;color:#4d4741;margin:10px 0 14px}
+.card .clave{display:flex;justify-content:space-between;border-top:1px solid #e2d8cb;padding-top:12px;font-size:12px;color:#6b645d}
+.card .clave b{font-family:'Outfit';font-weight:500;letter-spacing:.06em;color:var(--ink)}
+
+/* 4 tapa */
+.tapa{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,88px);align-items:center}
+.tapa-img{background:#fff;border-radius:22px;overflow:hidden}
+.tapa-img img{width:100%;height:auto;display:block}
+.steps{list-style:none;counter-reset:s;margin-top:28px;display:grid;gap:4px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;column-gap:8px;align-items:baseline;border-top:1px solid #e2d8cb;padding:14px 0}
+.steps li::before{content:"0" counter(s);font-family:'Fraunces';font-size:22px;color:var(--coral);grid-row:span 2}
+.steps b{font-family:'Outfit';font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.steps span{font-size:15px;color:#4d4741;margin-top:4px}
+
+/* 5 table */
+.tbl{background:var(--crema);border-radius:18px;padding:8px clamp(12px,2.4vw,32px);overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-family:'Outfit';font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-align:left;color:#6b645d;padding:18px 12px 12px;border-bottom:1.5px solid var(--ink)}
+.tbl td{padding:15px 12px;border-bottom:1px solid #e2d8cb;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:10px;vertical-align:-1px}
+.tbl .ck{font-family:'Outfit';letter-spacing:.06em}
+.sz-s{display:none}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px}
+.specs div{font-size:14px;line-height:1.5;border-top:1px solid #cfc4b6;padding-top:12px}
+.specs span{display:block;font-family:'Outfit';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6b645d;margin-bottom:4px}
+
+/* 6 tour */
+.tour{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,88px);align-items:center}
+.tour .btn{margin-top:28px}
+.tour-img{background:var(--crema);border-radius:22px;overflow:hidden}
+.tour-img img{width:100%;height:auto;display:block}
+
+/* 7 form */
+.form-wrap{max-width:980px}
+form{display:grid;gap:28px}
+fieldset{border:0;display:grid;gap:14px}
+legend{font-family:'Outfit';font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;color:#6b645d}
+.skus{grid-template-columns:repeat(4,1fr)}
+.sku{display:flex;flex-direction:column;gap:8px;border:1px solid #d9cfc2;border-radius:14px;padding:14px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.sku:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.sku .t{display:flex;align-items:center;gap:8px;font-size:14px}
+.sku .t i{width:10px;height:10px;border-radius:50%;flex:none}
+.sku small{font-family:'Outfit';font-size:11px;letter-spacing:.06em;color:#6b645d}
+.sku input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink);margin-left:auto}
+.sku .qty{display:flex;align-items:center;gap:8px;font-size:12px;color:#6b645d}
+.sku .qty input{width:64px;height:34px;border:1px solid #d9cfc2;border-radius:8px;padding:0 8px;font:inherit;color:var(--ink);background:#fff}
+.fields{grid-template-columns:1fr 1fr;column-gap:20px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#6b645d}
+.fields .full{grid-column:1/-1}
+.fields input,.fields textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #d9cfc2;border-radius:10px;padding:12px 14px;outline:none;transition:border-color .2s}
+.fields input:focus,.fields textarea:focus{border-color:var(--ink)}
+.fields .bad{border-color:var(--coral)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none}
+.lnk{text-decoration:underline;text-underline-offset:3px;font:inherit;color:inherit;padding:0}
+.err{color:var(--coral);font-size:14px;min-height:1em}
+.send{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.note{font-size:13px;color:#6b645d}
+.done{background:#fff;border-radius:14px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px}
+.done a{text-decoration:underline}
+.done[hidden]{display:none}
+
+/* 8 footer */
+.foot{background:var(--ink);color:#cfc5b8;padding:72px 0 32px;font-size:14px;line-height:1.7}
+.foot-top{display:grid;grid-template-columns:1.2fr 1.6fr 1fr 1fr;gap:32px}
+.foot-logo svg{height:34px;width:auto;fill:var(--crema);display:block}
+.foot-logo p{margin-top:10px}
+.foot h4{font-family:'Outfit';font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--crema);margin-bottom:10px}
+.foot a:hover,.foot .lnk:hover{color:var(--crema)}
+.foot-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #3a3632;margin-top:48px;padding-top:20px;font-size:12px;color:#8f867b}
+
+dialog{border:0;border-radius:18px;padding:0;max-width:min(640px,92vw);color:var(--ink);background:var(--crema)}
+dialog::backdrop{background:rgba(30,30,28,.55)}
+.dlg{padding:clamp(24px,4vw,40px);font-size:14px;line-height:1.6}
+.dlg h3{margin-top:0}
+.dlg p{margin-bottom:12px}
+.dlg .btn{margin-top:8px}
+
+@media (max-width:1000px){
+  .why,.cards,.specs{grid-template-columns:1fr 1fr}
+  .skus{grid-template-columns:1fr 1fr}
+  .tapa,.tour{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .bar-links{display:none}
+  .bar .btn{margin-left:auto}
+}
+@media (max-width:600px){
+  .why,.specs,.fields{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .card .ill{height:56px}
+  .card .bt{height:200px}
+  .card .tx{padding:14px 14px 18px}
+  .card p{display:none}
+  .card .clave{flex-direction:column;gap:2px}
+  .tbl td,.tbl th{padding-left:6px;padding-right:6px}
+  .hide-s{display:none}
+  .sz-s{display:inline}
+  .tbl table{font-size:14px}
+  .foot-top{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .bar{transition:none}
+}
+
 </style>
 </head>
 <body>
-<div class="strip"><i style="background-image:url(assets/img/il_durazno.jpg)"></i><i style="background-image:url(assets/img/il_coco.jpg)"></i><i style="background-image:url(assets/img/il_manzana.jpg)"></i><i style="background-image:url(assets/img/il_blueberry.jpg)"></i></div>
-<header class="top"><img src="assets/img/logo_coral.svg" alt="VIMAMA"><span class="tag">Jabón líquido para manos</span></header>
+<main class="hero" id="hero" aria-label="VIMAMA, cuatro aromas"><span id="top"></span>
+  <div class="stack back" id="back"></div>
+  <div class="marquee" aria-hidden="true"><div class="track"><svg viewBox="0 0 741.84 239.38" aria-hidden="true"> <path d="M55.84,239.38c-.27,0-.54,0-.81-.02-6-.3-11.32-3.94-13.79-9.41L0,138.86l26.31-19.48,31.29,68.93,42.24-68.93,29.86,8-60,104c-2.87,4.97-8.16,8-13.86,8Z"/> <rect x="99.84" y="119.38" width="32" height="120"/> <rect x="148.84" y="119.38" width="32" height="120"/> <path d="M256.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M332.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M376.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM376.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="404.84" y="135.38" width="32" height="104"/> <rect x="453.84" y="119.38" width="32" height="120"/> <path d="M561.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M637.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M681.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM681.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="709.84" y="135.38" width="32" height="104"/> <path d="M184.41,94.02c13.26-3.55,21.12-17.18,17.57-30.43-3.55-13.26-17.18-21.12-30.43-17.57-15.51,4.16-28.87,16.34-42.29,31.36-1.69-2.37-3.99-4.26-6.68-5.47,10.41-16.16,18.1-31.61,18.1-47.06,0-13.72-11.13-24.85-24.85-24.85s-24.85,11.13-24.85,24.85c0,15.45,7.69,30.9,18.1,47.06-2.68,1.2-4.98,3.1-6.68,5.47-13.42-15.02-26.78-27.2-42.29-31.36-13.26-3.55-26.88,4.31-30.43,17.57-3.55,13.26,4.31,26.88,17.57,30.43,15.46,4.14,33.05.31,52.12-5.95.57,8.61,7.71,15.42,16.46,15.42s15.89-6.81,16.46-15.42c19.06,6.26,36.66,10.09,52.12,5.95Z"/> </svg><svg viewBox="0 0 741.84 239.38" aria-hidden="true"> <path d="M55.84,239.38c-.27,0-.54,0-.81-.02-6-.3-11.32-3.94-13.79-9.41L0,138.86l26.31-19.48,31.29,68.93,42.24-68.93,29.86,8-60,104c-2.87,4.97-8.16,8-13.86,8Z"/> <rect x="99.84" y="119.38" width="32" height="120"/> <rect x="148.84" y="119.38" width="32" height="120"/> <path d="M256.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M332.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M376.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM376.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="404.84" y="135.38" width="32" height="104"/> <rect x="453.84" y="119.38" width="32" height="120"/> <path d="M561.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M637.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M681.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM681.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="709.84" y="135.38" width="32" height="104"/> <path d="M184.41,94.02c13.26-3.55,21.12-17.18,17.57-30.43-3.55-13.26-17.18-21.12-30.43-17.57-15.51,4.16-28.87,16.34-42.29,31.36-1.69-2.37-3.99-4.26-6.68-5.47,10.41-16.16,18.1-31.61,18.1-47.06,0-13.72-11.13-24.85-24.85-24.85s-24.85,11.13-24.85,24.85c0,15.45,7.69,30.9,18.1,47.06-2.68,1.2-4.98,3.1-6.68,5.47-13.42-15.02-26.78-27.2-42.29-31.36-13.26-3.55-26.88,4.31-30.43,17.57-3.55,13.26,4.31,26.88,17.57,30.43,15.46,4.14,33.05.31,52.12-5.95.57,8.61,7.71,15.42,16.46,15.42s15.89-6.81,16.46-15.42c19.06,6.26,36.66,10.09,52.12,5.95Z"/> </svg><svg viewBox="0 0 741.84 239.38" aria-hidden="true"> <path d="M55.84,239.38c-.27,0-.54,0-.81-.02-6-.3-11.32-3.94-13.79-9.41L0,138.86l26.31-19.48,31.29,68.93,42.24-68.93,29.86,8-60,104c-2.87,4.97-8.16,8-13.86,8Z"/> <rect x="99.84" y="119.38" width="32" height="120"/> <rect x="148.84" y="119.38" width="32" height="120"/> <path d="M256.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M332.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M376.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM376.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="404.84" y="135.38" width="32" height="104"/> <rect x="453.84" y="119.38" width="32" height="120"/> <path d="M561.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M637.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M681.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM681.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="709.84" y="135.38" width="32" height="104"/> <path d="M184.41,94.02c13.26-3.55,21.12-17.18,17.57-30.43-3.55-13.26-17.18-21.12-30.43-17.57-15.51,4.16-28.87,16.34-42.29,31.36-1.69-2.37-3.99-4.26-6.68-5.47,10.41-16.16,18.1-31.61,18.1-47.06,0-13.72-11.13-24.85-24.85-24.85s-24.85,11.13-24.85,24.85c0,15.45,7.69,30.9,18.1,47.06-2.68,1.2-4.98,3.1-6.68,5.47-13.42-15.02-26.78-27.2-42.29-31.36-13.26-3.55-26.88,4.31-30.43,17.57-3.55,13.26,4.31,26.88,17.57,30.43,15.46,4.14,33.05.31,52.12-5.95.57,8.61,7.71,15.42,16.46,15.42s15.89-6.81,16.46-15.42c19.06,6.26,36.66,10.09,52.12,5.95Z"/> </svg><svg viewBox="0 0 741.84 239.38" aria-hidden="true"> <path d="M55.84,239.38c-.27,0-.54,0-.81-.02-6-.3-11.32-3.94-13.79-9.41L0,138.86l26.31-19.48,31.29,68.93,42.24-68.93,29.86,8-60,104c-2.87,4.97-8.16,8-13.86,8Z"/> <rect x="99.84" y="119.38" width="32" height="120"/> <rect x="148.84" y="119.38" width="32" height="120"/> <path d="M256.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M332.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M376.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM376.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="404.84" y="135.38" width="32" height="104"/> <rect x="453.84" y="119.38" width="32" height="120"/> <path d="M561.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M637.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M681.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM681.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="709.84" y="135.38" width="32" height="104"/> <path d="M184.41,94.02c13.26-3.55,21.12-17.18,17.57-30.43-3.55-13.26-17.18-21.12-30.43-17.57-15.51,4.16-28.87,16.34-42.29,31.36-1.69-2.37-3.99-4.26-6.68-5.47,10.41-16.16,18.1-31.61,18.1-47.06,0-13.72-11.13-24.85-24.85-24.85s-24.85,11.13-24.85,24.85c0,15.45,7.69,30.9,18.1,47.06-2.68,1.2-4.98,3.1-6.68,5.47-13.42-15.02-26.78-27.2-42.29-31.36-13.26-3.55-26.88,4.31-30.43,17.57-3.55,13.26,4.31,26.88,17.57,30.43,15.46,4.14,33.05.31,52.12-5.95.57,8.61,7.71,15.42,16.46,15.42s15.89-6.81,16.46-15.42c19.06,6.26,36.66,10.09,52.12,5.95Z"/> </svg></div></div>
+  <div class="stack front" id="front"></div>
 
-<!-- 0 portada -->
-<section class="scene on" id="s0">
-  <img class="logo" src="assets/img/logo_coral.svg" alt="VIMAMA">
-  <p class="sub">Jabón líquido para manos</p>
-  <p class="meta">4 aromas · 1 L y 500 ml · Altavia Distribución</p>
-  <div><button class="btn" id="start">Iniciar experiencia →</button></div>
-  <p class="hint">Experiencia con voz. Active el sonido de su dispositivo.</p>
-  <img class="fam" src="assets/img/familia.jpg" alt="Línea VIMAMA">
-</section>
 
-<!-- 1 bienvenida -->
-<section class="scene" id="s1">
-  <div class="two">
-    <div>
-      <div class="kick">Altavia Distribución presenta</div>
-      <h1>VIMAMA</h1>
-      <p class="lead">Jabón líquido para manos, con el aroma de volver a casa. Cuatro aromas en 1 L y 500 ml, listos para el anaquel.</p>
+<div class="ui" id="ui">
+  <header class="top">
+    <a class="brand rise" href="#" aria-label="VIMAMA"><svg viewBox="0 0 741.84 239.38" aria-hidden="true"> <path d="M55.84,239.38c-.27,0-.54,0-.81-.02-6-.3-11.32-3.94-13.79-9.41L0,138.86l26.31-19.48,31.29,68.93,42.24-68.93,29.86,8-60,104c-2.87,4.97-8.16,8-13.86,8Z"/> <rect x="99.84" y="119.38" width="32" height="120"/> <rect x="148.84" y="119.38" width="32" height="120"/> <path d="M256.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M332.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M376.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM376.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="404.84" y="135.38" width="32" height="104"/> <rect x="453.84" y="119.38" width="32" height="120"/> <path d="M561.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M637.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M681.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM681.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="709.84" y="135.38" width="32" height="104"/> <path d="M184.41,94.02c13.26-3.55,21.12-17.18,17.57-30.43-3.55-13.26-17.18-21.12-30.43-17.57-15.51,4.16-28.87,16.34-42.29,31.36-1.69-2.37-3.99-4.26-6.68-5.47,10.41-16.16,18.1-31.61,18.1-47.06,0-13.72-11.13-24.85-24.85-24.85s-24.85,11.13-24.85,24.85c0,15.45,7.69,30.9,18.1,47.06-2.68,1.2-4.98,3.1-6.68,5.47-13.42-15.02-26.78-27.2-42.29-31.36-13.26-3.55-26.88,4.31-30.43,17.57-3.55,13.26,4.31,26.88,17.57,30.43,15.46,4.14,33.05.31,52.12-5.95.57,8.61,7.71,15.42,16.46,15.42s15.89-6.81,16.46-15.42c19.06,6.26,36.66,10.09,52.12,5.95Z"/> </svg></a>
+    <nav class="tabs rise" id="tabs" aria-label="Aromas" style="transition-delay:.08s"><span class="uline" id="uline"></span></nav>
+    <a class="cta-top rise" href="#muestras" style="transition-delay:.16s">Solicitar muestras</a>
+  </header>
+  <div class="bottom">
+    <div class="info rise" style="transition-delay:.24s">
+      <div class="kick">Jabón líquido para manos</div>
+      <div class="name" id="name"><span>Durazno</span></div>
+      <div class="meta">1 L y 500 ml · Tapa disc top</div>
     </div>
-    <img class="fam" src="assets/img/familia.jpg" alt="">
+    <div class="actions rise" style="transition-delay:.32s">
+      <a class="btn solid" href="#muestras">Solicitar muestras</a>
+      <a class="btn line" href="experiencia/">Recorrido con voz</a>
+    </div>
+    <div class="arrows rise" style="transition-delay:.4s">
+      <button id="prev" aria-label="Aroma anterior"><svg viewBox="0 0 28 28"><path d="M24 14H4M12 6l-8 8 8 8"/></svg></button>
+      <button id="next" aria-label="Aroma siguiente"><svg viewBox="0 0 28 28"><path d="M4 14h20M16 6l8 8-8 8"/></svg></button>
+    </div>
+  </div>
+</div>
+
+</main>
+<header class="bar" id="bar" aria-label="Navegación">
+  <a class="bar-logo" href="#top" aria-label="VIMAMA, inicio"><svg viewBox="0 0 741.84 239.38" aria-hidden="true"> <path d="M55.84,239.38c-.27,0-.54,0-.81-.02-6-.3-11.32-3.94-13.79-9.41L0,138.86l26.31-19.48,31.29,68.93,42.24-68.93,29.86,8-60,104c-2.87,4.97-8.16,8-13.86,8Z"/> <rect x="99.84" y="119.38" width="32" height="120"/> <rect x="148.84" y="119.38" width="32" height="120"/> <path d="M256.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M332.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M376.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM376.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="404.84" y="135.38" width="32" height="104"/> <rect x="453.84" y="119.38" width="32" height="120"/> <path d="M561.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M637.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M681.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM681.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="709.84" y="135.38" width="32" height="104"/> <path d="M184.41,94.02c13.26-3.55,21.12-17.18,17.57-30.43-3.55-13.26-17.18-21.12-30.43-17.57-15.51,4.16-28.87,16.34-42.29,31.36-1.69-2.37-3.99-4.26-6.68-5.47,10.41-16.16,18.1-31.61,18.1-47.06,0-13.72-11.13-24.85-24.85-24.85s-24.85,11.13-24.85,24.85c0,15.45,7.69,30.9,18.1,47.06-2.68,1.2-4.98,3.1-6.68,5.47-13.42-15.02-26.78-27.2-42.29-31.36-13.26-3.55-26.88,4.31-30.43,17.57-3.55,13.26,4.31,26.88,17.57,30.43,15.46,4.14,33.05.31,52.12-5.95.57,8.61,7.71,15.42,16.46,15.42s15.89-6.81,16.46-15.42c19.06,6.26,36.66,10.09,52.12,5.95Z"/> </svg></a>
+  <nav class="bar-links">
+    <a href="#linea">La línea</a><a href="#tapa">Tapa</a><a href="#presentaciones">Presentaciones</a><a href="#recorrido">Recorrido</a>
+  </nav>
+  <a class="btn solid sm" href="#muestras">Solicitar muestras</a>
+</header>
+
+<!-- 2 · POR QUÉ -->
+<section class="sec" id="porque">
+  <div class="wrap">
+    <div class="head rv"><div class="kicker">01 · Por qué VIMAMA</div><h2>Lista para el anaquel</h2><p class="lead">Cuatro razones para incluirla en su surtido.</p></div>
+    <div class="why">
+      <article class="rv"><span class="num">01</span><h3>Compra recurrente</h3><p>El jabón para manos se repone cada mes en casa. Es un producto de canasta que genera visitas constantes al anaquel.</p></article>
+      <article class="rv"><span class="num">02</span><h3>Dos puntos de precio</h3><p>1 L para el rendimiento y 500 ml como entrada. Los cuatro aromas forman un bloque de color visible y ordenado.</p></article>
+      <article class="rv"><span class="num">03</span><h3>Imagen premium, precio accesible</h3><p>Ilustración botánica y un color por aroma. En el anaquel se percibe como un producto de mayor valor.</p></article>
+      <article class="rv"><span class="num">04</span><h3>Hecho en México, un solo contacto</h3><p>Fabricado y distribuido por Altavia Distribución, con una clave por presentación y un solo punto de contacto.</p></article>
+    </div>
+    <div class="row-bottles rv" aria-hidden="true"><img src="assets/img/k_durazno_500ml.jpg" alt="" loading="lazy"><img src="assets/img/k_coco_500ml.jpg" alt="" loading="lazy"><img src="assets/img/k_manzana_500ml.jpg" alt="" loading="lazy"><img src="assets/img/k_blueberry_500ml.jpg" alt="" loading="lazy"></div>
+    <p class="quote rv">El aroma de volver a casa, en el tamaño que rinde a toda la familia.</p>
   </div>
 </section>
 
-<!-- 2 marca -->
-<section class="scene" id="s2">
-  <div class="two brand">
-    <div class="mark"><div class="lgbox"><svg class="lg" id="lg" viewBox="0 0 741.84 239.38" aria-label="VIMAMA"><g data-s="0"><path fill="#D65A43" d="M55.84,239.38c-.27,0-.54,0-.81-.02-6-.3-11.32-3.94-13.79-9.41L0,138.86l26.31-19.48,31.29,68.93,42.24-68.93,29.86,8-60,104c-2.87,4.97-8.16,8-13.86,8Z"/><rect fill="#D65A43" x="99.84" y="119.38" width="32" height="120"/><path fill="#D65A43" d="M184.41,94.02c13.26-3.55,21.12-17.18,17.57-30.43-3.55-13.26-17.18-21.12-30.43-17.57-15.51,4.16-28.87,16.34-42.29,31.36-1.69-2.37-3.99-4.26-6.68-5.47,10.41-16.16,18.1-31.61,18.1-47.06,0-13.72-11.13-24.85-24.85-24.85s-24.85,11.13-24.85,24.85c0,15.45,7.69,30.9,18.1,47.06-2.68,1.2-4.98,3.1-6.68,5.47-13.42-15.02-26.78-27.2-42.29-31.36-13.26-3.55-26.88,4.31-30.43,17.57-3.55,13.26,4.31,26.88,17.57,30.43,15.46,4.14,33.05.31,52.12-5.95.57,8.61,7.71,15.42,16.46,15.42s15.89-6.81,16.46-15.42c19.06,6.26,36.66,10.09,52.12,5.95Z"/></g><g data-s="1"><rect fill="#D65A43" x="148.84" y="119.38" width="32" height="120"/><path fill="#D65A43" d="M256.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/><path fill="#D65A43" d="M332.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/><path fill="#D65A43" d="M376.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM376.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/><rect fill="#D65A43" x="404.84" y="135.38" width="32" height="104"/></g><g data-s="2"><rect fill="#D65A43" x="453.84" y="119.38" width="32" height="120"/><path fill="#D65A43" d="M561.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/><path fill="#D65A43" d="M637.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/><path fill="#D65A43" d="M681.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM681.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/><rect fill="#D65A43" x="709.84" y="135.38" width="32" height="104"/></g></svg></div><div class="il" style="background-image:url(assets/img/il_durazno.jpg)"></div></div>
-    <div>
-      <div class="kick">La marca</div>
-      <div class="syl" id="syl">
-        <div><b>vi</b><span>vida</span></div><i>+</i>
-        <div><b>ma</b><span>manos</span></div><i>+</i>
-        <div><b>ma</b><span>mamá</span></div>
+<!-- 3 · LA LÍNEA -->
+<section class="sec alt" id="linea">
+  <div class="wrap">
+    <div class="head split rv">
+      <div><div class="kicker">02 · La línea</div><h2>Cuatro aromas, dos tamaños</h2><p class="lead">Un color y una ilustración por aroma para que cada uno se reconozca de lejos.</p></div>
+      <div class="seg" role="group" aria-label="Tamaño"><button class="on" data-s="1L">1 L</button><button data-s="500ml">500 ml</button></div>
+    </div>
+    <div class="cards"><article class="card rv" data-k="durazno" data-n="Durazno" style="--dp:#B9462D"><div class="ill" style="background-image:url(assets/img/il_durazno.jpg)"></div>
+<div class="bt"><img src="assets/img/k_durazno_1L.jpg" alt="VIMAMA Durazno 1 L" loading="lazy" width="320" height="701"></div>
+<div class="tx"><div class="tag">Dulce y frutal</div><h3>Durazno</h3><p>Fruta madura recién cortada. Un aroma cálido que se queda en las manos.</p><div class="clave"><span class="sz">1 L · 1000 ml</span><b>VMM-DUR-1000</b></div></div></article><article class="card rv" data-k="coco" data-n="Coco" style="--dp:#7A5638"><div class="ill" style="background-image:url(assets/img/il_coco.jpg)"></div>
+<div class="bt"><img src="assets/img/k_coco_1L.jpg" alt="VIMAMA Coco 1 L" loading="lazy" width="320" height="701"></div>
+<div class="tx"><div class="tag">Cremoso y tropical</div><h3>Coco</h3><p>Coco fresco y suave. Una sensación limpia y tranquila después de lavarse.</p><div class="clave"><span class="sz">1 L · 1000 ml</span><b>VMM-COC-1000</b></div></div></article><article class="card rv" data-k="manzana" data-n="Manzana verde" style="--dp:#3C6E26"><div class="ill" style="background-image:url(assets/img/il_manzana.jpg)"></div>
+<div class="bt"><img src="assets/img/k_manzana_1L.jpg" alt="VIMAMA Manzana verde 1 L" loading="lazy" width="320" height="701"></div>
+<div class="tx"><div class="tag">Fresco y crujiente</div><h3>Manzana verde</h3><p>Manzana verde recién cortada. Un aroma ligero y vivo para todos los días.</p><div class="clave"><span class="sz">1 L · 1000 ml</span><b>VMM-MAV-1000</b></div></div></article><article class="card rv" data-k="blueberry" data-n="Blueberry" style="--dp:#3B4583"><div class="ill" style="background-image:url(assets/img/il_blueberry.jpg)"></div>
+<div class="bt"><img src="assets/img/k_blueberry_1L.jpg" alt="VIMAMA Blueberry 1 L" loading="lazy" width="320" height="701"></div>
+<div class="tx"><div class="tag">Frutal y envolvente</div><h3>Blueberry</h3><p>Mora azul madura. Un aroma dulce con carácter, distinto en el anaquel.</p><div class="clave"><span class="sz">1 L · 1000 ml</span><b>VMM-BLU-1000</b></div></div></article></div>
+  </div>
+</section>
+
+<!-- 4 · TAPA -->
+<section class="sec" id="tapa">
+  <div class="wrap tapa">
+    <figure class="tapa-img rv"><img src="assets/img/tapa.jpg" alt="Tapa disc top de presión de VIMAMA" loading="lazy" width="720" height="620"></figure>
+    <div class="rv">
+      <div class="kicker">03 · Cierre</div><h2>Tapa disc top de presión</h2>
+      <p class="lead">Se abre y se cierra con un dedo, sin desenroscar. Práctica en el lavabo y limpia en el anaquel.</p>
+      <ol class="steps">
+        <li><b>Presiona</b><span>Un lado del disco, con un dedo.</span></li>
+        <li><b>Se abre</b><span>El otro lado se levanta y descubre la salida del jabón.</span></li>
+        <li><b>Dosifica</b><span>Inclina la botella y aplica lo necesario.</span></li>
+        <li><b>Cierra</b><span>Presiona el lado levantado y el disco vuelve a su lugar.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · PRESENTACIONES -->
+<section class="sec alt" id="presentaciones">
+  <div class="wrap">
+    <div class="head split rv">
+      <div><div class="kicker">04 · Presentaciones</div><h2>8 SKU, una clave cada uno</h2><p class="lead">Cada presentación lleva su propio código de barras EAN-13 en la etiqueta.</p></div>
+      <a class="btn line" href="assets/VIMAMA-Presentacion-Tecnica.pdf" download>Descargar presentación técnica · PDF</a>
+    </div>
+    <div class="tbl rv"><table>
+      <thead><tr><th>Aroma</th><th class="hide-s">Presentación</th><th>Clave</th><th class="hide-s">Envase</th><th class="hide-s">Cierre</th></tr></thead>
+      <tbody><tr><td><span class="dot" style="background:#F2A27E"></span>Durazno<span class="sz-s"> · 1 L</span></td><td class="hide-s">1 L</td><td class="ck">VMM-DUR-1000</td><td class="hide-s">PET tipo Boston</td><td class="hide-s">Disc top de presión</td></tr><tr><td><span class="dot" style="background:#F2A27E"></span>Durazno<span class="sz-s"> · 500 ml</span></td><td class="hide-s">500 ml</td><td class="ck">VMM-DUR-0500</td><td class="hide-s">PET tipo Boston</td><td class="hide-s">Disc top de presión</td></tr><tr><td><span class="dot" style="background:#D9C3A3"></span>Coco<span class="sz-s"> · 1 L</span></td><td class="hide-s">1 L</td><td class="ck">VMM-COC-1000</td><td class="hide-s">PET tipo Boston</td><td class="hide-s">Disc top de presión</td></tr><tr><td><span class="dot" style="background:#D9C3A3"></span>Coco<span class="sz-s"> · 500 ml</span></td><td class="hide-s">500 ml</td><td class="ck">VMM-COC-0500</td><td class="hide-s">PET tipo Boston</td><td class="hide-s">Disc top de presión</td></tr><tr><td><span class="dot" style="background:#9DC46A"></span>Manzana verde<span class="sz-s"> · 1 L</span></td><td class="hide-s">1 L</td><td class="ck">VMM-MAV-1000</td><td class="hide-s">PET tipo Boston</td><td class="hide-s">Disc top de presión</td></tr><tr><td><span class="dot" style="background:#9DC46A"></span>Manzana verde<span class="sz-s"> · 500 ml</span></td><td class="hide-s">500 ml</td><td class="ck">VMM-MAV-0500</td><td class="hide-s">PET tipo Boston</td><td class="hide-s">Disc top de presión</td></tr><tr><td><span class="dot" style="background:#4F5C9C"></span>Blueberry<span class="sz-s"> · 1 L</span></td><td class="hide-s">1 L</td><td class="ck">VMM-BLU-1000</td><td class="hide-s">PET tipo Boston</td><td class="hide-s">Disc top de presión</td></tr><tr><td><span class="dot" style="background:#4F5C9C"></span>Blueberry<span class="sz-s"> · 500 ml</span></td><td class="hide-s">500 ml</td><td class="ck">VMM-BLU-0500</td><td class="hide-s">PET tipo Boston</td><td class="hide-s">Disc top de presión</td></tr></tbody>
+    </table></div>
+    <div class="specs rv">
+      <div><span>Envase</span>Botella cilíndrica tipo Boston, PET transparente</div>
+      <div><span>Etiqueta</span>Autoadherible frontal, con legales y código</div>
+      <div><span>Beneficios</span>Humectante · antibacterial · natural</div>
+      <div><span>Origen</span>Hecho en México</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · RECORRIDO -->
+<section class="sec dark" id="recorrido">
+  <div class="wrap tour">
+    <div class="rv">
+      <div class="kicker">05 · Recorrido con voz</div><h2>Conozca la línea con una guía narrada</h2>
+      <p class="lead">Aromas, tamaños, giro de 360° de cada botella, la tapa, las fichas técnicas y un anaquel para armar. Ideal para compartir con su equipo de compras.</p>
+      <a class="btn cream" href="experiencia/">Iniciar recorrido <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h20M16 6l8 8-8 8"/></svg></a>
+    </div>
+    <figure class="tour-img rv"><img src="assets/img/familia.jpg" alt="Familia VIMAMA: cuatro aromas en 1 L y 500 ml" loading="lazy" width="1318" height="934"></figure>
+  </div>
+</section>
+
+<!-- 7 · MUESTRAS -->
+<section class="sec" id="muestras">
+  <div class="wrap form-wrap">
+    <div class="head rv"><div class="kicker">06 · Solicitud de muestras</div><h2>Pida sus muestras</h2><p class="lead">Marque los productos que quiere revisar y déjenos sus datos. Le respondemos desde contacto@vimama.mx.</p></div>
+    <form id="form" class="rv" novalidate>
+      <fieldset class="skus"><legend>Productos</legend><div class="sku"><div class="t"><i style="background:#F2A27E"></i>Durazno · 1 L<input type="checkbox" data-n="VIMAMA Durazno 1 L" data-c="VMM-DUR-1000" aria-label="Durazno 1 L"></div><small>VMM-DUR-1000</small><label class="qty">Piezas <input type="number" min="1" value="1" inputmode="numeric"></label></div><div class="sku"><div class="t"><i style="background:#F2A27E"></i>Durazno · 500 ml<input type="checkbox" data-n="VIMAMA Durazno 500 ml" data-c="VMM-DUR-0500" aria-label="Durazno 500 ml"></div><small>VMM-DUR-0500</small><label class="qty">Piezas <input type="number" min="1" value="1" inputmode="numeric"></label></div><div class="sku"><div class="t"><i style="background:#D9C3A3"></i>Coco · 1 L<input type="checkbox" data-n="VIMAMA Coco 1 L" data-c="VMM-COC-1000" aria-label="Coco 1 L"></div><small>VMM-COC-1000</small><label class="qty">Piezas <input type="number" min="1" value="1" inputmode="numeric"></label></div><div class="sku"><div class="t"><i style="background:#D9C3A3"></i>Coco · 500 ml<input type="checkbox" data-n="VIMAMA Coco 500 ml" data-c="VMM-COC-0500" aria-label="Coco 500 ml"></div><small>VMM-COC-0500</small><label class="qty">Piezas <input type="number" min="1" value="1" inputmode="numeric"></label></div><div class="sku"><div class="t"><i style="background:#9DC46A"></i>Manzana verde · 1 L<input type="checkbox" data-n="VIMAMA Manzana verde 1 L" data-c="VMM-MAV-1000" aria-label="Manzana verde 1 L"></div><small>VMM-MAV-1000</small><label class="qty">Piezas <input type="number" min="1" value="1" inputmode="numeric"></label></div><div class="sku"><div class="t"><i style="background:#9DC46A"></i>Manzana verde · 500 ml<input type="checkbox" data-n="VIMAMA Manzana verde 500 ml" data-c="VMM-MAV-0500" aria-label="Manzana verde 500 ml"></div><small>VMM-MAV-0500</small><label class="qty">Piezas <input type="number" min="1" value="1" inputmode="numeric"></label></div><div class="sku"><div class="t"><i style="background:#4F5C9C"></i>Blueberry · 1 L<input type="checkbox" data-n="VIMAMA Blueberry 1 L" data-c="VMM-BLU-1000" aria-label="Blueberry 1 L"></div><small>VMM-BLU-1000</small><label class="qty">Piezas <input type="number" min="1" value="1" inputmode="numeric"></label></div><div class="sku"><div class="t"><i style="background:#4F5C9C"></i>Blueberry · 500 ml<input type="checkbox" data-n="VIMAMA Blueberry 500 ml" data-c="VMM-BLU-0500" aria-label="Blueberry 500 ml"></div><small>VMM-BLU-0500</small><label class="qty">Piezas <input type="number" min="1" value="1" inputmode="numeric"></label></div></fieldset>
+      <fieldset class="fields"><legend>Sus datos</legend>
+        <label>Empresa<input name="empresa" required autocomplete="organization"></label>
+        <label>Nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Cargo<input name="cargo" autocomplete="organization-title"></label>
+        <label>Ciudad<input name="ciudad" autocomplete="address-level2"></label>
+        <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
+        <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
+        <label class="full">Comentarios<textarea name="comentarios" rows="3"></textarea></label>
+      </fieldset>
+      <label class="consent"><input type="checkbox" name="privacidad" required> <span>He leído el <button type="button" class="lnk" data-open="aviso">aviso de privacidad</button> y acepto que mis datos se usen para atender esta solicitud.</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <div class="send"><button class="btn solid" type="submit">Enviar solicitud</button><span class="note">Se abrirá su correo con la solicitud lista para enviar.</span></div>
+      <div class="done" id="done" hidden>
+        <p>Su solicitud quedó lista en su correo. Si no se abrió, cópiela y envíela a <a href="mailto:contacto@vimama.mx">contacto@vimama.mx</a>.</p>
+        <button type="button" class="btn line sm" id="copy">Copiar solicitud</button>
       </div>
-      <div class="pillars">
-        <div><small>Concepto</small><p>El ritual de volver a casa</p></div>
-        <div><small>Para quién</small><p>Quien surte la casa y quiere que huela a hogar</p></div>
-        <div><small>Promesa</small><p>El aroma de volver a casa, en tamaño familiar</p></div>
-      </div>
-    </div>
+    </form>
   </div>
 </section>
 
-<!-- 3 linea -->
-<section class="scene" id="s3">
-  <div class="kick">La línea</div>
-  <h2>Cuatro aromas, dos tamaños</h2>
-  <div class="row4" id="row4"></div>
-</section>
-
-<!-- 4-6 explorador -->
-<section class="scene" id="s4">
-  <div class="exp">
-    <div class="picker">
-      <div class="kick">Elija un aroma</div>
-      <div class="dots" id="dots"></div>
-      <div class="aname" id="aname">Durazno</div>
-      <p class="adesc" id="adesc"></p>
-      <small>Presentación</small>
-      <div class="sizes" id="sizes"><button data-s="1L" class="on">1 L</button><button data-s="500ml">500 ml</button></div>
+<!-- 8 · PIE -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-logo"><svg viewBox="0 0 741.84 239.38" aria-hidden="true"> <path d="M55.84,239.38c-.27,0-.54,0-.81-.02-6-.3-11.32-3.94-13.79-9.41L0,138.86l26.31-19.48,31.29,68.93,42.24-68.93,29.86,8-60,104c-2.87,4.97-8.16,8-13.86,8Z"/> <rect x="99.84" y="119.38" width="32" height="120"/> <rect x="148.84" y="119.38" width="32" height="120"/> <path d="M256.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M332.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M376.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM376.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="404.84" y="135.38" width="32" height="104"/> <rect x="453.84" y="119.38" width="32" height="120"/> <path d="M561.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M637.84,239.38h-32v-60c0-15.44-9.87-28-22-28s-22,12.56-22,28h-32c0-33.08,24.22-60,54-60s54,26.92,54,60v60Z"/> <path d="M681.84,239.38c-33.08,0-60-26.92-60-60s26.92-60,60-60,60,26.92,60,60-26.92,60-60,60ZM681.84,151.38c-15.44,0-28,12.56-28,28s12.56,28,28,28,28-12.56,28-28-12.56-28-28-28Z"/> <rect x="709.84" y="135.38" width="32" height="104"/> <path d="M184.41,94.02c13.26-3.55,21.12-17.18,17.57-30.43-3.55-13.26-17.18-21.12-30.43-17.57-15.51,4.16-28.87,16.34-42.29,31.36-1.69-2.37-3.99-4.26-6.68-5.47,10.41-16.16,18.1-31.61,18.1-47.06,0-13.72-11.13-24.85-24.85-24.85s-24.85,11.13-24.85,24.85c0,15.45,7.69,30.9,18.1,47.06-2.68,1.2-4.98,3.1-6.68,5.47-13.42-15.02-26.78-27.2-42.29-31.36-13.26-3.55-26.88,4.31-30.43,17.57-3.55,13.26,4.31,26.88,17.57,30.43,15.46,4.14,33.05.31,52.12-5.95.57,8.61,7.71,15.42,16.46,15.42s15.89-6.81,16.46-15.42c19.06,6.26,36.66,10.09,52.12,5.95Z"/> </svg><p>Jabón líquido para manos</p></div>
+      <div><h4>Fabricado y distribuido por</h4><p>Altavia Distribución, S.A. de C.V.<br>R.F.C. ADI261110DZ3<br>Calle Fray Francisco Fejes 116, Col. Quintas del Marqués<br>C.P. 76047, Querétaro, Qro., México</p></div>
+      <div><h4>Contacto</h4><p><a href="mailto:contacto@vimama.mx">contacto@vimama.mx</a><br><a href="https://vimama.mx">vimama.mx</a></p></div>
+      <div><h4>Sitio</h4><p><a href="#linea">La línea</a><br><a href="#presentaciones">Presentaciones</a><br><a href="experiencia/">Recorrido con voz</a><br><button type="button" class="lnk" data-open="aviso">Aviso de privacidad</button></p></div>
     </div>
-    <div class="stage" id="stage">
-      <div class="spin" id="spin" role="img" aria-label="Botella VIMAMA, giro de 360 grados"><div id="spinimg"></div></div>
-      <div class="spinhint">← Deslice para girar · <button id="spinbtn" style="font:inherit;letter-spacing:inherit;color:var(--coral);text-decoration:underline;text-underline-offset:3px">Girar 360°</button> →</div>
-    </div>
+    <div class="foot-bot"><span>© 2026 Altavia Distribución, S.A. de C.V.</span><span>Diseño: KAI Branding | Studio</span></div>
   </div>
-</section>
+</footer>
 
-<!-- 7 tapa -->
-<section class="scene" id="s7">
-  <div class="tapa">
-    <div>
-      <div class="kick">El cierre</div>
-      <h2>Tapa disc top de presión</h2>
-      <p class="lead">Un clic en el disco y sale la cantidad justa de jabón, sin desenroscar. Toque la tapa para verla funcionar.</p>
-      <div class="steps">
-        <div><b>1 · Presiona</b>Un clic en el disco de la tapa</div>
-        <div><b>2 · Se abre</b>Un lado baja y el otro se levanta</div>
-        <div><b>3 · Dosifica</b>El jabón sale por la boquilla</div>
-        <div><b>4 · Cierra</b>Otro clic y queda sellada</div>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center">
-      <div class="pic"><img src="assets/img/tapa.jpg" alt="Tapa disc top VIMAMA"></div>
-      <svg id="cap" viewBox="0 0 440 420" role="img" aria-label="Tapa disc top">
-        <defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#e9e7e3"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#d6d3ce"/></linearGradient>
-        <linearGradient id="bg2" x1="0" x2="1"><stop offset="0" stop-color="#f2c2a5"/><stop offset=".4" stop-color="#f7d4bd"/><stop offset="1" stop-color="#e8a888"/></linearGradient></defs>
-        <path d="M120 300 Q120 260 160 250 L280 250 Q320 260 320 300 L320 420 L120 420Z" fill="url(#bg2)" opacity=".9"/>
-        <rect x="150" y="150" width="140" height="105" rx="10" fill="url(#cg)" stroke="#cfcac3"/>
-        <g id="disc" style="transform-origin:220px 150px;transition:transform .35s">
-          <ellipse cx="220" cy="150" rx="70" ry="16" fill="#fff" stroke="#cfcac3"/>
-          <ellipse cx="248" cy="148" rx="12" ry="4" fill="#d9d5cf"/>
-        </g>
-        <g id="drop" opacity="0" style="transition:opacity .3s .2s">
-          <path d="M262 118 C262 104 270 96 272 90 C274 96 282 104 282 118 A10 10 0 0 1 262 118Z" fill="#F2A27E"/>
-        </g>
-        <text x="220" y="70" text-anchor="middle" font-family="Outfit" font-size="13" letter-spacing="3" fill="#6B645D" id="captxt">TOQUE LA TAPA</text>
-      </svg>
-    </div>
+<dialog id="aviso" aria-labelledby="aviso-t">
+  <div class="dlg">
+    <h3 id="aviso-t">Aviso de privacidad</h3>
+    <p><b>Responsable.</b> Altavia Distribución, S.A. de C.V., con domicilio en Calle Fray Francisco Fejes 116, Col. Quintas del Marqués, C.P. 76047, Querétaro, Qro., México, es responsable del tratamiento de los datos personales que usted nos proporciona.</p>
+    <p><b>Datos que recabamos.</b> Nombre, empresa, cargo, ciudad, teléfono y correo electrónico, que usted escribe en la solicitud de muestras.</p>
+    <p><b>Finalidades.</b> Atender su solicitud de muestras, darle información comercial de los productos VIMAMA y dar seguimiento a cotizaciones y pedidos.</p>
+    <p><b>Transferencias.</b> No compartimos sus datos con terceros, salvo en los casos que permite la ley.</p>
+    <p><b>Sus derechos.</b> Puede solicitar el acceso, rectificación, cancelación u oposición al uso de sus datos, o retirar su consentimiento, escribiendo a contacto@vimama.mx.</p>
+    <p><b>Cambios.</b> Cualquier modificación a este aviso se publicará en vimama.mx.</p>
+    <button class="btn solid sm" type="button" data-close>Cerrar</button>
   </div>
-</section>
-
-<!-- 8 ficha -->
-<section class="scene" id="s8">
-  <div class="ficha">
-    <div class="imgs"><img class="b" id="fb" alt=""><img class="e" id="fe" alt=""></div>
-    <div>
-      <div class="kick" id="fk">Ficha técnica</div>
-      <h2 id="ft">Durazno · 1 L</h2>
-      <table id="ftab"></table>
-    </div>
-  </div>
-</section>
-
-<!-- 9-10 anaquel -->
-<section class="scene" id="s9">
-  <div class="kick">Exhibición</div>
-  <h2 id="shelfh">Arme su anaquel</h2>
-  <div class="shelfwrap" style="margin-top:18px">
-    <div class="tray" id="tray"></div>
-    <div>
-      <div class="shelf"><div class="lvl" id="lvl1"></div><div class="board"></div><div class="lvl" id="lvl2"></div><div class="board"></div></div>
-      <div class="shelfbtns"><button class="btn ghost" id="sugg">Ver acomodo sugerido</button><button class="btn ghost" id="clear">Vaciar</button></div>
-    </div>
-  </div>
-</section>
-
-<!-- 11 solicitud -->
-<section class="scene" id="s11">
-  <div class="req">
-    <div>
-      <div class="kick">Solicitud de muestras</div>
-      <h2>Marque lo que quiere probar</h2>
-      <table id="reqt"><tr><th>Producto</th><th>Clave</th><th>Muestra</th><th>Piezas</th></tr></table>
-    </div>
-    <div class="form">
-      <div class="kick" style="margin:52px 0 0">Sus datos</div>
-      <input id="f_emp" placeholder="Empresa">
-      <input id="f_nom" placeholder="Nombre">
-      <input id="f_car" placeholder="Cargo">
-      <input id="f_tel" placeholder="Teléfono">
-      <button class="btn" id="gen" style="justify-self:start;margin-top:6px">Generar solicitud</button>
-    </div>
-  </div>
-</section>
-
-<!-- 12 cierre -->
-<section class="scene" id="s12">
-  <img class="logo" src="assets/img/logo_crema.svg" alt="VIMAMA">
-  <h2>El ritual de volver a casa.</h2>
-  <p class="data">Fabricado y distribuido por Altavia Distribución, S.A. de C.V. · R.F.C. ADI261110DZ3<br>Calle Fray Francisco Fejes 116, Col. Quintas del Marqués, C.P. 76047, Querétaro, Qro., México</p>
-  <p class="data" style="margin-top:14px;font-size:15px"><a href="mailto:contacto@vimama.mx" style="color:var(--bg);text-decoration:none;border-bottom:1px solid #6b635b">contacto@vimama.mx</a> · <a href="https://vimama.mx" style="color:var(--bg);text-decoration:none;border-bottom:1px solid #6b635b">vimama.mx</a></p>
-  <div style="margin-top:26px"><button class="btn" id="again">Ver de nuevo</button></div>
-</section>
-
-<div class="sheet" id="sheet"><div class="paper" id="paper"></div></div>
-<div class="voice" id="voice"><span></span><span></span><span></span><span></span></div>
-<nav class="bar">
-  <button class="nav" id="prev" aria-label="Anterior">←</button>
-  <div class="prog" id="prog"></div>
-  <span class="stepname" id="stepname"></span>
-  <button class="mute" id="mute" aria-label="Silenciar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="wv" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
-  <button class="nav" id="next" aria-label="Siguiente">→</button>
-</nav>
+</dialog>
 
 <script>
 const AR=[
- {k:'durazno',n:'Durazno',c:'#F2A27E',d:'#B9462D',ab:'DUR',t:'Dulce y frutal, como fruta madura recién cortada; un aroma cálido que se queda en las manos.'},
- {k:'coco',n:'Coco',c:'#D9C3A3',d:'#7A5638',ab:'COC',t:'Cremoso y tropical: coco fresco y suave, una sensación limpia y tranquila.'},
- {k:'manzana',n:'Manzana verde',c:'#9DC46A',d:'#3C6E26',ab:'MAV',t:'Fresco y crujiente: manzana verde recién cortada, ligera y viva para todos los días.'},
- {k:'blueberry',n:'Blueberry',c:'#4F5C9C',d:'#3B4583',ab:'BLU',t:'Frutal y envolvente: mora azul madura, dulce y con carácter propio.'}];
-const SZ={'1L':{l:'1 L',ml:'1000 ml',et:'80 × 158 mm',c:'1000'},'500ml':{l:'500 ml',ml:'500 ml',et:'70 × 139 mm',c:'0500'}};
-const clave=(a,s)=>`VMM-${a.ab}-${SZ[s].c}`;
-const STEPS=[
- {s:'s0',name:'Inicio'},
- {s:'s1',name:'Bienvenida',au:'01_bienvenida'},
- {s:'s2',name:'La marca',au:'02_marca'},
- {s:'s3',name:'La línea',au:'03_linea'},
- {s:'s4',name:'Aromas',au:'04_elegir-aroma'},
- {s:'s4',name:'Giro 360°',au:'05_girar',focus:'spin'},
- {s:'s4',name:'Tamaños',au:'06_tamanos',focus:'size'},
- {s:'s7',name:'La tapa',au:'07_tapa'},
- {s:'s8',name:'Ficha técnica',au:'08_ficha'},
- {s:'s9',name:'Anaquel',au:'09_anaquel'},
- {s:'s9',name:'Anaquel sugerido',au:'10_anaquel-completo',fill:true},
- {s:'s11',name:'Muestras',au:'11_solicitud'},
- {s:'s12',name:'Cierre',au:'12_cierre',dark:true}];
-let cur=0, muted=false, A=AR[0], S='1L', frame=0;
-const $=id=>document.getElementById(id);
-const audio=new Audio(); audio.preload='auto';
-audio.onplay=()=>$('voice').classList.add('on');
-audio.onended=audio.onpause=audio.onerror=()=>$('voice').classList.remove('on');
-function say(name){ if(!name) return; audio.pause(); if(muted) return; audio.src=`assets/audio/${name}.mp3`; audio.currentTime=0; audio.play().catch(()=>{}); }
-// progreso
-STEPS.forEach(()=>$('prog').appendChild(document.createElement('i')));
-function go(i){
-  i=Math.max(0,Math.min(STEPS.length-1,i)); const st=STEPS[i];
-  document.querySelectorAll('.scene').forEach(e=>e.classList.toggle('on',e.id===st.s));
-  cur=i; [...$('prog').children].forEach((e,k)=>e.classList.toggle('on',k<=i));
-  $('stepname').textContent=st.name; $('prev').disabled=i===0; $('next').disabled=i===STEPS.length-1;
-  document.body.classList.toggle('dark',!!st.dark);
-  $('stage').classList.toggle('focus',st.focus==='spin');
-  if(st.focus==='spin'){ $('spin').classList.remove('pulse'); void $('spin').offsetWidth; $('spin').classList.add('pulse'); autoSpin(); }
-  if(st.focus==='size'){ $('sizes').classList.remove('pulse'); void $('sizes').offsetWidth; $('sizes').classList.add('pulse'); }
-  if(st.s==='s4' && st.focus!=='spin'){ setTimeout(autoSpin,500); }
-  if(st.s==='s3') runCues(); else { clearInterval(cueT); }
-  if(st.s==='s2') runSyl(); else { clearInterval(sylT); }
-  if(st.s==='s8') ficha();
-  if(st.fill) suggested(); else if(st.s==='s9') $('shelfh').textContent='Arme su anaquel';
-  say(st.au);
+ {k:'durazno',n:'Durazno',c:'#F2A27E',fg:'#1E1E1C'},
+ {k:'coco',n:'Coco',c:'#D9C3A3',fg:'#1E1E1C'},
+ {k:'manzana',n:'Manzana verde',t:'Manzana',c:'#9DC46A',fg:'#1E1E1C'},
+ {k:'blueberry',n:'Blueberry',c:'#4F5C9C',fg:'#F6EFE6'}];
+// piece: q (0 whole,1 half,2 branch,3 slice), x,y,w,rot,mirror  (design px, 1440x900 frame)
+const FRONT=[[0,330,120,200,-8,0],[2,905,135,230,10,0],[1,215,470,220,-12,0],[3,1110,455,200,14,0],[1,885,625,150,24,1]];
+const CORNER=[[0,-170,230,340,0,0],[2,1250,430,330,16,1]];
+const BOT={x:603,y:118,w:234};
+const SH=[[720,772,330,34],[325,700,170,22],[1210,668,160,20],[960,770,140,18]];
+const R=(a,b)=>a+Math.random()*(b-a);
+const back=document.getElementById('back'),front=document.getElementById('front');
+const piece=(ar,[q,x,y,w,r,m],bl)=>`<div class="p" style="left:calc(${x}*var(--u));top:calc(${y}*var(--u));width:calc(${w}*var(--u));${m?'transform:scaleX(-1)':''}"><div class="bob" style="--r:${m?-r:r}deg;--d:${R(3.4,5.4).toFixed(2)}s;--dl:-${R(0,4).toFixed(2)}s"><img src="assets/img/f_${ar}_${q}${bl?'_b':''}.webp" alt="" draggable="false"></div></div>`;
+AR.forEach((a,i)=>{
+  back.insertAdjacentHTML('beforeend',`<section class="slide" style="--c:${a.c}"><div class="frame"><div class="layer corner">${CORNER.map(p=>piece(a.k,p,1)).join('')}</div></div></section>`);
+  front.insertAdjacentHTML('beforeend',`<section class="slide"><div class="frame">
+    <div class="layer shadow">${SH.map(([cx,cy,w,h])=>`<i style="left:calc(${cx-w/2}*var(--u));top:calc(${cy-h/2}*var(--u));width:calc(${w}*var(--u));height:calc(${h}*var(--u))"></i>`).join('')}</div>
+    <div class="layer bottle"><img src="assets/img/bot_${a.k}.webp" alt="VIMAMA ${a.n} 1 L" draggable="false" style="left:calc(${BOT.x}*var(--u));top:calc(${BOT.y}*var(--u));width:calc(${BOT.w}*var(--u))"></div>
+    <div class="layer fruit">${FRONT.map(p=>piece(a.k,p)).join('')}</div></div></section>`);
+});
+const tabs=document.getElementById('tabs'),uline=document.getElementById('uline');
+AR.forEach((a,i)=>tabs.insertAdjacentHTML('beforeend',`<button data-i="${i}">${a.t||a.n}</button>`));
+const tabBtns=[...tabs.querySelectorAll('button')];
+const B=[...back.children],F=[...front.children];
+const layersOf=i=>({corner:B[i].querySelector('.corner'),shadow:F[i].querySelector('.shadow'),bottle:F[i].querySelector('.bottle'),fruit:F[i].querySelector('.fruit')});
+const FACT={corner:.75,shadow:.30,bottle:.15,fruit:.55};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,busy=false,last=0,heroOn=true;
+const heroEl=document.getElementById('hero'),mq=document.querySelector('.marquee'),root=document.documentElement,ui=document.getElementById('ui'),nameEl=document.getElementById('name');
+
+function fit(){
+  const w=innerWidth,h=heroEl.clientHeight,mob=w<=820||h>w,HT=heroEl.getBoundingClientRect().top;
+  const topEl=document.querySelector('.top').getBoundingClientRect(),tb=tabs.getBoundingClientRect();
+  const bandTop=Math.max(topEl.bottom,tb.bottom)-HT+(mob?14:18);
+  // elements under the bottle column
+  let bandBot=h;
+  const cx=w/2,half=mob?w*.22:Math.min(w,1440)*.12;
+  document.querySelectorAll('.bottom .info,.bottom .actions,.bottom .arrows button').forEach(el=>{
+    const r=el.getBoundingClientRect(); if(!r.width)return;
+    if(r.right>cx-half&&r.left<cx+half)bandBot=Math.min(bandBot,r.top-HT);
+  });
+  bandBot-=mob?12:16;
+  const band=Math.max(120,bandBot-bandTop), NEED=686; // bottle + floor shadow, design px
+  const uw=mob?w/540:w/1440;
+  const u=Math.min(uw,band/NEED);
+  const target=bandTop+(band-NEED*u)/2;
+  const fy=target-h/2+(450-118)*u;
+  root.style.setProperty('--u',u+'px');root.style.setProperty('--fy',fy+'px');
+  // marquee: whole logo visible, centred on the bottle
+  const mh=Math.min(w*.78/3.1,h*.46);
+  mq.style.height=mh+'px';mq.style.top=(target+340*u-mh/2)+'px';
+  moveLine(cur,true);
 }
-$('start').onclick=()=>go(1); $('next').onclick=()=>go(cur+1); $('prev').onclick=()=>go(cur-1); $('again').onclick=()=>go(0);
-document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') go(cur+1); if(e.key==='ArrowLeft') go(cur-1); });
-$('mute').onclick=()=>{ muted=!muted; if(muted) audio.pause(); $('wv').style.display=muted?'none':''; };
-// fila de la linea
-$('row4').innerHTML=AR.map((a,i)=>`<figure data-i="${i}" style="--c:${a.d}"><div class="img"><img src="assets/img/k_${a.k}_1L.jpg" alt="${a.n}"></div><figcaption style="border-color:${a.c}">${a.n}<small>1 L · 500 ml</small></figcaption></figure>`).join('');
-// zoom de aromas sincronizado con la voz (momento La linea)
-const figs=()=>[...document.querySelectorAll('#row4 figure')];
-function hi(i){ $('row4').classList.toggle('cue',i>=0); figs().forEach((f,k)=>f.classList.toggle('hi',k===i)); }
-function resetRow(){ hi(-1); }
-const CUES=[2.1,3.05,3.7,4.7], CUE_END=6.2;
-let cueT=null;
-function runCues(){ resetRow(); clearInterval(cueT); const t0=performance.now();
-  cueT=setInterval(()=>{ const t=(!muted&&audio.src.includes('03_linea')&&!audio.paused)?audio.currentTime:(performance.now()-t0)/1000;
-    let i=-1; CUES.forEach((c,k)=>{ if(t>=c) i=k; });
-    if(t>=CUE_END){ hi(-1); clearInterval(cueT); return; }
-    if(i>=0) hi(i); },80); }
-document.addEventListener('click',e=>{ const f=e.target.closest('#row4 figure'); if(!f) return; const i=+f.dataset.i; hi(i); say(`a${i+1}_${AR[i].k}`); });
-// silabas VI·MA·MA sincronizadas (momento La marca)
-const SCUES=[2.25,2.95,3.85], SEND=5.2; let sylT=null;
-function syl(i,all){ const L=$('lg'); L.classList.remove('z0','z1','z2'); if(i>=0) L.classList.add('z'+i); [...document.querySelectorAll('#syl div')].forEach((d,k)=>{ d.classList.toggle('on',k===i); if(k<i||all) d.classList.add('done'); }); $('syl').classList.toggle('all',!!all); }
-function runSyl(){ clearInterval(sylT); document.querySelectorAll('#syl div').forEach(d=>d.classList.remove('on','done')); $('syl').classList.remove('all'); const t0=performance.now();
-  sylT=setInterval(()=>{ const t=(!muted&&audio.src.includes('02_marca')&&!audio.paused)?audio.currentTime:(performance.now()-t0)/1000;
-    let i=-1; SCUES.forEach((c,k)=>{ if(t>=c) i=k; });
-    if(t>=SEND){ syl(-1,true); clearInterval(sylT); return; }
-    if(i>=0) syl(i,false); },70); }
-// explorador
-$('dots').innerHTML=AR.map((a,i)=>`<button class="dot${i?'':' on'}" data-i="${i}" aria-label="${a.n}"><i style="background-image:url(assets/img/il_${a.k}.jpg)"></i></button>`).join('');
-const cache={};
-function preload(a,s){ const key=a.k+s; if(cache[key]) return; const im=new Image(); im.src=`assets/spin/${a.k}_${s}.jpg`; cache[key]=im; }
-function show(){ const el=$('spinimg'); el.style.backgroundImage=`url(assets/spin/${A.k}_${S}.jpg)`; el.style.backgroundPosition=`${(frame%6)*20}% ${Math.floor(frame/6)*20}%`; }
-function setA(i,speak){ A=AR[i]; document.querySelectorAll('.dot').forEach((d,k)=>d.classList.toggle('on',k==i)); $('aname').textContent=A.n; $('aname').style.color=A.d; $('adesc').textContent=A.t; preload(A,'1L'); preload(A,'500ml'); frame=0; show(); if(speak) say(`a${i+1}_${A.k}`); if(speak) setTimeout(autoSpin,250); }
-document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>setA(+d.dataset.i,true));
-document.querySelectorAll('#sizes button').forEach(b=>b.onclick=()=>{ S=b.dataset.s; document.querySelectorAll('#sizes button').forEach(x=>x.classList.toggle('on',x===b)); preload(A,S); autoSpin(); });
-let dx=null,f0=0,spinT=null;
-const sp=$('spin');
-sp.addEventListener('pointerdown',e=>{ dx=e.clientX; f0=frame; clearInterval(spinT); sp.setPointerCapture(e.pointerId); });
-sp.addEventListener('pointermove',e=>{ if(dx===null) return; const d=Math.round((e.clientX-dx)/9); frame=((f0-d)%36+36)%36; show(); });
-sp.addEventListener('pointerup',()=>{dx=null; setTimeout(()=>{ if(dx===null) toFront(); },900);}); sp.addEventListener('pointercancel',()=>{dx=null; toFront();});
-function autoSpin(){ clearInterval(spinT); frame=0; show(); let n=0; spinT=setInterval(()=>{ frame=(frame+1)%36; show(); if(++n>=36){ clearInterval(spinT); frame=0; show(); } },85); }
-function toFront(){ clearInterval(spinT); if(frame===0) return; const dir=frame>18?1:-1; spinT=setInterval(()=>{ frame=(frame+dir+36)%36; show(); if(frame===0) clearInterval(spinT); },35); }
-setA(0,false);
-$('spinbtn').onclick=autoSpin;
-// tapa
-let open=false;
-$('cap').onclick=()=>{ open=!open; $('disc').style.transform=open?'rotate(-16deg)':'none'; $('drop').style.opacity=open?1:0; $('captxt').textContent=open?'ABIERTA · OTRO CLIC PARA CERRAR':'TOQUE LA TAPA'; };
-// ficha
-function ficha(){
-  const z=SZ[S];
-  $('fb').src=`assets/img/k_${A.k}_${S}.jpg`; $('fe').src=`assets/img/e_${A.k}_${S}.jpg`;
-  $('fk').style.color=A.d; $('ft').textContent=`${A.n} · ${z.l}`;
-  const r=(k,v)=>`<tr><td>${k}</td><td>${v}</td></tr>`;
-  $('ftab').innerHTML=`<tr><th colspan="2">Identificación</th></tr>${r('Descripción',`VIMAMA Jabón líquido para manos ${A.n} ${z.l}`)}${r('Clave',clave(A,S))}${r('Código de barras','EAN-13 en etiqueta')}${r('Contenido neto',z.ml)}
-  <tr><th colspan="2">Envase</th></tr>${r('Forma','Botella cilíndrica tipo Boston')}${r('Material','PET transparente')}${r('Cierre','<b>Tapa disc top de presión</b>')}
-  <tr><th colspan="2">Etiqueta</th></tr>${r('Medida',z.et)}${r('Tipo','Autoadherible frontal, con legales y código')}
-  <tr><th colspan="2">Producto</th></tr>${r('Beneficios','Humectante · antibacterial · natural')}${r('Responsable','Altavia Distribución, S.A. de C.V.')}${r('Origen','Hecho en México')}`;
+function moveLine(i,instant){
+  const b=tabBtns[i];if(!b)return;
+  if(instant)uline.style.transition='none';
+  uline.style.width=b.offsetWidth+'px';uline.style.transform=`translateX(${b.offsetLeft}px)`;
+  if(instant){uline.offsetWidth;uline.style.transition=''}
+  tabBtns.forEach((t,j)=>t.setAttribute('aria-current',j===i));
 }
-// anaquel
-const ITEMS=[]; AR.forEach(a=>['500ml','1L'].forEach(s=>ITEMS.push({a,s})));
-$('tray').innerHTML=ITEMS.map((it,i)=>`<div class="chip" data-i="${i}"><img src="assets/img/k_${it.a.k}_${it.s}.jpg" alt=""><span>${it.a.n} · ${SZ[it.s].l}</span></div>`).join('');
-['lvl1','lvl2'].forEach(l=>{ $(l).innerHTML=[...Array(8)].map(()=>`<div class="slot"></div>`).join(''); });
-function put(slot,i){ const it=ITEMS[i]; slot.innerHTML=`<img src="assets/img/s_${it.a.k}_${it.s}.jpg" alt="">`; slot.classList.add('full'); slot.dataset.i=i; }
-let drag=null,ghost=null;
-document.querySelectorAll('.chip').forEach(c=>c.addEventListener('pointerdown',e=>{ e.preventDefault(); drag=+c.dataset.i; ghost=document.createElement('img'); ghost.className='drag'; ghost.src=c.querySelector('img').src; document.body.appendChild(ghost); move(e); }));
-function move(e){ if(!ghost) return; ghost.style.left=(e.clientX-30)+'px'; ghost.style.top=(e.clientY-60)+'px'; document.querySelectorAll('.slot').forEach(s=>{ const r=s.getBoundingClientRect(); s.classList.toggle('hov',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom); }); }
-window.addEventListener('pointermove',move);
-window.addEventListener('pointerup',()=>{ if(!ghost) return; const s=document.querySelector('.slot.hov'); if(s){ put(s,drag); s.classList.remove('hov'); } ghost.remove(); ghost=null; drag=null; });
-function suggested(){ $('shelfh').textContent='Así se ve VIMAMA en el anaquel';
-  const top=$('lvl1').children, bot=$('lvl2').children; let t=0,b=0;
-  AR.forEach(a=>{ const i5=ITEMS.findIndex(x=>x.a===a&&x.s==='500ml'), i1=ITEMS.findIndex(x=>x.a===a&&x.s==='1L'); put(top[t++],i5); put(top[t++],i5); put(bot[b++],i1); put(bot[b++],i1); }); }
-$('sugg').onclick=suggested;
-$('clear').onclick=()=>document.querySelectorAll('.slot').forEach(s=>{s.innerHTML='';s.classList.remove('full');});
-// solicitud
-$('reqt').innerHTML+=ITEMS.slice().sort((x,y)=>AR.indexOf(x.a)-AR.indexOf(y.a)||(x.s==='1L'?-1:1)).map(it=>`<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${it.a.c};margin-right:8px"></span>${it.a.n} · ${SZ[it.s].l}</td><td style="font-family:var(--lab);font-size:12px;letter-spacing:.04em;color:var(--soft);text-transform:none">${clave(it.a,it.s)}</td><td><input type="checkbox" data-c="${clave(it.a,it.s)}" data-n="${it.a.n} · ${SZ[it.s].l}"></td><td><input type="number" min="1" value="1"></td></tr>`).join('');
-$('gen').onclick=()=>{
-  const rows=[...document.querySelectorAll('#reqt tr')].slice(1).filter(tr=>tr.querySelector('input[type=checkbox]').checked)
-   .map(tr=>{ const c=tr.querySelector('input[type=checkbox]'); return `<tr><td style="font-family:var(--sans);font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink)">${c.dataset.n}</td><td>${c.dataset.c}</td><td>${tr.querySelector('input[type=number]').value}</td></tr>`; });
-  const v=id=>($(id).value||'—').replace(/</g,'&lt;');
-  const d=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
-  $('paper').innerHTML=`<img src="assets/img/logo_coral.svg" alt="VIMAMA"><h3>Solicitud de muestras</h3><p>${d}</p>
-  <table style="margin-top:16px"><tr><th>Producto</th><th>Clave</th><th>Piezas</th></tr>${rows.join('')||'<tr><td colspan="3" style="text-transform:none;letter-spacing:0">Sin productos seleccionados</td></tr>'}</table>
-  <table style="margin-top:16px"><tr><td>Empresa</td><td>${v('f_emp')}</td></tr><tr><td>Nombre</td><td>${v('f_nom')}</td></tr><tr><td>Cargo</td><td>${v('f_car')}</td></tr><tr><td>Teléfono</td><td>${v('f_tel')}</td></tr></table>
-  <p style="margin-top:18px">Envíela a contacto@vimama.mx<br>Altavia Distribución, S.A. de C.V. · R.F.C. ADI261110DZ3</p>
-  <div class="noprint" style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a class="btn" id="mail" style="text-decoration:none">Enviar por correo</a><button class="btn ghost" id="copy">Copiar solicitud</button><button class="btn ghost" onclick="document.getElementById('sheet').classList.remove('on')">Cerrar</button></div>`;
-  $('sheet').classList.add('on');
-  const txt='Solicitud de muestras VIMAMA · '+d+'\n'+[...document.querySelectorAll('#reqt tr')].slice(1).filter(tr=>tr.querySelector('input[type=checkbox]').checked).map(tr=>{const c=tr.querySelector('input[type=checkbox]');return '- '+c.dataset.n+' ('+c.dataset.c+'): '+tr.querySelector('input[type=number]').value+' pzas';}).join('\n')+'\nEmpresa: '+v('f_emp')+'\nNombre: '+v('f_nom')+'\nCargo: '+v('f_car')+'\nTeléfono: '+v('f_tel');
-  $('mail').href='mailto:contacto@vimama.mx?subject='+encodeURIComponent('Solicitud de muestras VIMAMA')+'&body='+encodeURIComponent(txt);
-  $('copy').onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); $('copy').textContent='Copiada'; }catch(e){ $('copy').textContent='No se pudo copiar'; } };
-};
-go(0);
+function paint(i){
+  const a=AR[i];document.body.style.background=a.c;root.style.setProperty('--fg',a.fg);root.style.setProperty('--c-now',a.c);
+  nameEl.innerHTML=`<span>${a.n}</span>`;
+}
+function show(i){B.forEach((s,j)=>s.classList.toggle('on',j===i));F.forEach((s,j)=>s.classList.toggle('on',j===i))}
+// measured coverage curve
+const T=[0,.031,.134,.206,.278,.34,.412,.485,.546,.583,.62,.69,.79,.85,.93,1],C=[0,.006,.012,.023,.047,.07,.105,.158,.246,.55,.825,.9,.94,.956,.975,1];
+function cover(t){if(t<=0)return 0;if(t>=1)return 1;let k=1;while(T[k]<t)k++;const s=(t-T[k-1])/(T[k]-T[k-1]),e=s*s*(3-2*s);return C[k-1]+(C[k]-C[k-1])*e}
+const eoq=x=>1-(1-x)*(1-x);
+function go(to,dir){
+  if(busy||to===cur)return;
+  const from=cur;cur=to;moveLine(to);paint(to);
+  if(reduce){show(to);return}
+  busy=true;
+  const A=[B[from],F[from]],N=[B[to],F[to]];
+  N.forEach(s=>{s.classList.add('on');s.style.zIndex=1});A.forEach(s=>s.style.zIndex=2);
+  const La=layersOf(from),Ln=layersOf(to);
+  const fw=parseFloat(getComputedStyle(root).getPropertyValue('--u'))*1440;
+  const t0=performance.now(),D=970;const MA=document.querySelector('.track').getAnimations()[0];
+  (function step(now){
+    const t=(now-t0)/D,c=cover(Math.min(t,1));
+    A.forEach(s=>s.style.clipPath=dir>0?`inset(0 ${c*100}% 0 0)`:`inset(0 0 0 ${c*100}%)`);
+    const nc=Math.max(0,(1-c)*100-.2);F[to].style.clipPath=dir>0?`inset(0 0 0 ${nc}%)`:`inset(0 ${nc}% 0 0)`;
+    for(const k in La)La[k].style.transform=`translateX(${-dir*c*.14*fw}px)`;
+    const kk=eoq(Math.max(0,Math.min(1,(t-.5)/.42)));
+    if(MA){const tb=Math.max(0,Math.min(1,t));MA.updatePlaybackRate(1+1.4*Math.sin(Math.PI*tb)**2)}
+    for(const k in Ln)Ln[k].style.transform=`translateX(${dir*(1-kk)*FACT[k]*fw}px)`;
+    if(t<1||kk<1)requestAnimationFrame(step);
+    else{
+      A.forEach(s=>{s.style.clipPath='';s.classList.remove('on');s.style.zIndex=''});F[to].style.clipPath='';N.forEach(s=>s.style.zIndex='');
+      for(const k in La)La[k].style.transform='';for(const k in Ln)Ln[k].style.transform='';
+      if(MA)MA.updatePlaybackRate(1);busy=false;
+    }
+  })(t0);
+}
+const next=()=>go((cur+1)%AR.length,1),prev=()=>go((cur+AR.length-1)%AR.length,-1);
+const touch=()=>last=Date.now();
+document.getElementById('next').onclick=()=>{touch();next()};
+document.getElementById('prev').onclick=()=>{touch();prev()};
+tabBtns.forEach(b=>b.onclick=()=>{touch();const i=+b.dataset.i;go(i,i>cur?1:-1)});
+addEventListener('keydown',e=>{if(!heroOn)return;if(e.key==='ArrowRight'){touch();next()}if(e.key==='ArrowLeft'){touch();prev()}});
+let px=null,py=null;
+document.getElementById('hero').addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY});
+addEventListener('pointerup',e=>{if(px===null)return;const dx=e.clientX-px,dy=e.clientY-py;px=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){touch();dx<0?next():prev()}});
+setInterval(()=>{if(heroOn&&!document.hidden&&Date.now()-last>6000)next()},4500);
+addEventListener('resize',fit);
+fit();paint(0);show(0);
+function intro(){
+  document.body.classList.add('ready');moveLine(0,true);
+  if(reduce)return;
+  const L=layersOf(0),fw=parseFloat(getComputedStyle(root).getPropertyValue('--u'))*1440;
+  for(const k in L){const el=L[k];el.style.transition='none';el.style.transform=`translateX(${FACT[k]*fw}px)`;el.offsetWidth;
+    el.style.transition='transform .9s cubic-bezier(.22,.8,.3,1)';el.style.transform='translateX(0)';
+    setTimeout(()=>{el.style.transition='';el.style.transform=''},1000)}
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fit();intro()});
+setTimeout(()=>document.body.classList.add('ready'),3000);
+
+// ---------- PAGE ----------
+const DESC={durazno:['Dulce y frutal','Fruta madura recién cortada. Un aroma cálido que se queda en las manos.','#B9462D','DUR'],
+coco:['Cremoso y tropical','Coco fresco y suave. Una sensación limpia y tranquila después de lavarse.','#7A5638','COC'],
+manzana:['Fresco y crujiente','Manzana verde recién cortada. Un aroma ligero y vivo para todos los días.','#3C6E26','MAV'],
+blueberry:['Frutal y envolvente','Mora azul madura. Un aroma dulce con carácter, distinto en el anaquel.','#3B4583','BLU']};
+// size toggle
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));
+  const s=b.dataset.s;
+  document.querySelectorAll('.card').forEach(c=>{const k=c.dataset.k,img=c.querySelector('.bt img');
+    img.style.opacity=0;setTimeout(()=>{img.src=`assets/img/k_${k}_${s}.jpg`;img.alt=`VIMAMA ${c.dataset.n} ${s==='1L'?'1 L':'500 ml'}`;img.onload=()=>img.style.opacity=1},200);
+    c.querySelector('.clave b').textContent=`VMM-${DESC[k][3]}-${s==='1L'?'1000':'0500'}`;
+    c.querySelector('.clave .sz').textContent=s==='1L'?'1 L · 1000 ml':'500 ml';});
+});
+// reveal
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rvIO.observe(el));
+// sticky bar + hero visibility
+const bar=document.getElementById('bar');
+new IntersectionObserver(([e])=>{heroOn=e.isIntersecting&&e.intersectionRatio>.35;bar.classList.toggle('show',e.intersectionRatio<.2)},{threshold:[0,.2,.35,.6,1]}).observe(document.getElementById('hero'));
+// dialog
+const dlg=document.getElementById('aviso');
+document.querySelectorAll('[data-open=aviso]').forEach(b=>b.onclick=()=>dlg.showModal());
+dlg.querySelector('[data-close]').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+// form
+const form=document.getElementById('form'),err=document.getElementById('err'),done=document.getElementById('done');
+let lastTxt='';
+form.addEventListener('submit',e=>{
+  e.preventDefault();err.textContent='';
+  form.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+  const sel=[...form.querySelectorAll('.sku input[type=checkbox]:checked')];
+  const miss=[...form.querySelectorAll('.fields [required]')].filter(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)));
+  miss.forEach(i=>i.classList.add('bad'));
+  if(!sel.length){err.textContent='Marque al menos un producto.';return}
+  if(miss.length){err.textContent='Complete los campos marcados.';miss[0].focus();return}
+  if(!form.privacidad.checked){err.textContent='Para enviar, acepte el aviso de privacidad.';return}
+  const f=n=>form[n].value.trim()||'—';
+  const items=sel.map(c=>`- ${c.dataset.n} (${c.dataset.c}): ${c.closest('.sku').querySelector('.qty input').value||1} pzas`).join('\n');
+  lastTxt=`Solicitud de muestras VIMAMA\n\nProductos:\n${items}\n\nEmpresa: ${f('empresa')}\nNombre: ${f('nombre')}\nCargo: ${f('cargo')}\nCiudad: ${f('ciudad')}\nTeléfono: ${f('telefono')}\nCorreo: ${f('correo')}\n\nComentarios: ${f('comentarios')}`;
+  location.href='mailto:contacto@vimama.mx?subject='+encodeURIComponent('Solicitud de muestras VIMAMA · '+f('empresa'))+'&body='+encodeURIComponent(lastTxt);
+  done.hidden=false;
+});
+form.querySelectorAll('.sku').forEach(s=>s.addEventListener('click',e=>{if(e.target.closest('.qty')||e.target.type==='checkbox')return;const c=s.querySelector('input[type=checkbox]');c.checked=!c.checked}));
+document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(lastTxt);e.target.textContent='Copiada'}catch(_){e.target.textContent='No se pudo copiar'}};
+
 </script>
 </body>
 </html>
